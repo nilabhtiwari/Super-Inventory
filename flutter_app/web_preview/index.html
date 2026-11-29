@@ -634,18 +634,18 @@
   <div id="smartphoneWrapper" class="theme-light flex flex-col relative transition-all duration-300" style="display:flex;flex-direction:column;overflow:hidden;background-color:#F8FAFC;">
 
     <!-- TOP APP BAR -->
-    <header id="phoneTopAppBar" class="hidden shrink-0 px-3.5 py-2.5 border-b border-brand-surfaceBorder flex items-center justify-between bg-brand-surface sticky top-0 z-30 shadow-sm" style="flex-shrink:0;">
+    <header id="phoneTopAppBar" class="hidden shrink-0 px-3.5 py-1.5 border-b border-brand-surfaceBorder flex items-center justify-between bg-brand-surface sticky top-0 z-30 shadow-sm" style="flex-shrink:0;">
       <!-- Top Left Store Title & Icon (Clickable Side Dropdown/Drawer) -->
-      <div onclick="toggleStoreDrawer()" title="Store Menu" class="flex items-center gap-2.5 cursor-pointer p-1.5 rounded-xl hover:bg-brand-surfaceElevated transition active:scale-95 group">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-primary to-brand-secondary flex items-center justify-center text-white shadow-md shadow-brand-primary/20 group-hover:scale-105 transition shrink-0">
-          <span class="material-symbols-outlined text-xl">storefront</span>
+      <div onclick="toggleStoreDrawer()" title="Store Menu" class="flex items-center gap-2 cursor-pointer p-1 rounded-xl hover:bg-brand-surfaceElevated transition active:scale-95 group">
+        <div class="w-[30px] h-[30px] rounded-lg bg-gradient-to-tr from-brand-primary to-brand-secondary flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition shrink-0">
+          <span class="material-symbols-outlined text-lg">storefront</span>
         </div>
-        <div class="text-left">
+        <div class="text-left leading-none">
           <div class="flex items-center gap-1">
             <span class="text-xs font-black text-white">Super Inventory</span>
             <span class="material-symbols-outlined text-brand-secondary text-sm">expand_more</span>
           </div>
-          <p class="text-[10px] text-emerald-400 font-bold truncate max-w-[130px] leading-tight" id="headerShopName">Main Store</p>
+          <p class="text-[9.5px] text-emerald-400 font-bold truncate max-w-[130px] mt-0.5" id="headerShopName">Main Store</p>
           <span id="headerStoreStatus" class="hidden"></span>
         </div>
       </div>
