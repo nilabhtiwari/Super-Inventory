@@ -2396,7 +2396,7 @@
         </button>
       </div>
       <p class="text-xs text-slate-600 font-medium" id="promptModalMessage">Input value:</p>
-      <input type="text" id="promptModalInput" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-900 outline-none focus:border-emerald-500 focus:bg-white transition" />
+      <input type="text" id="promptModalInput" onkeydown="if(event.key === 'Enter') submitAppPrompt();" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-900 outline-none focus:border-emerald-500 focus:bg-white transition" />
       <div class="grid grid-cols-2 gap-2 pt-1">
         <button type="button" onclick="closeAppPrompt()" class="py-2 bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 text-xs font-bold rounded-xl transition">
           Cancel
@@ -3565,14 +3565,29 @@
     }
 
     let promptModalCallback = null;
-    function showAppPrompt({ title, message, defaultValue = '', onSubmit }) {
+    function showAppPrompt({ title, message, defaultValue = '', inputType = 'text', onSubmit }) {
       document.getElementById('promptModalTitle').innerText = title || 'Enter Details';
       document.getElementById('promptModalMessage').innerText = message || 'Input:';
       const input = document.getElementById('promptModalInput');
+      input.type = inputType || 'text';
+      if (inputType === 'number') {
+        input.inputMode = 'numeric';
+        input.pattern = '[0-9]*';
+        input.min = '1';
+      } else {
+        input.inputMode = 'text';
+        input.removeAttribute('pattern');
+        input.removeAttribute('min');
+      }
       input.value = defaultValue;
       promptModalCallback = onSubmit;
-      document.getElementById('appPromptModal').classList.remove('hidden'); document.getElementById('appPromptModal').style.display = 'flex';
-      setTimeout(() => input.focus(), 50);
+      const modal = document.getElementById('appPromptModal');
+      modal.classList.remove('hidden');
+      modal.style.display = 'flex';
+      setTimeout(() => {
+        input.focus();
+        if (typeof input.select === 'function') input.select();
+      }, 60);
     }
 
     function submitAppPrompt() {
@@ -8591,6 +8606,85 @@
       openAddProductModal();
     }
 
+    // Quick Double-Tap / Click Quantity Specification
+    let lastCartQtyTapTime = 0;
+    let lastCartQtyTapIndex = -1;
+
+    function handleCartQtyTap(index, event) {
+      const now = Date.now();
+      if (lastCartQtyTapIndex === index && (now - lastCartQtyTapTime) < 400) {
+        if (event) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+        lastCartQtyTapTime = 0;
+        lastCartQtyTapIndex = -1;
+        promptSpecifyCartQty(index);
+        return;
+      }
+      lastCartQtyTapTime = now;
+      lastCartQtyTapIndex = index;
+    }
+
+    function promptSpecifyCartQty(index) {
+      if (!cart[index]) return;
+      const item = cart[index];
+      const prod = sampleProducts.find(p => String(p.barcode || '').trim().toLowerCase() === String(item.barcode || '').trim().toLowerCase()) || item;
+      const availableStock = getProductAvailableStock(prod);
+      const stockHint = availableStock > 0 ? ` (In stock: ${availableStock})` : '';
+
+      showAppPrompt({
+        title: 'Specify Quantity',
+        message: `Enter quantity for "${item.name}"${stockHint}:`,
+        defaultValue: String(item.quantity),
+        inputType: 'number',
+        onSubmit: (val) => {
+          if (val === null || val === undefined) return;
+          const cleanVal = String(val).trim();
+          if (!cleanVal) return;
+          const num = parseFloat(cleanVal);
+          if (isNaN(num) || num < 0) {
+            showAppToast('Please enter a valid positive number', 'warning');
+            return;
+          }
+          if (num === 0) {
+            promptRemoveCartItem(index);
+            return;
+          }
+          setCartItemQuantity(index, num);
+        }
+      });
+    }
+
+    function setCartItemQuantity(index, targetQty) {
+      if (!cart[index]) return;
+      const item = cart[index];
+      const prod = sampleProducts.find(p => String(p.barcode || '').trim().toLowerCase() === String(item.barcode || '').trim().toLowerCase()) || item;
+      const availableStock = getProductAvailableStock(prod);
+
+      const qty = parseFloat(targetQty);
+      if (isNaN(qty) || qty <= 0) {
+        if (qty === 0) {
+          promptRemoveCartItem(index);
+        } else {
+          showAppToast('Please enter a valid quantity', 'warning');
+        }
+        return;
+      }
+
+      if (availableStock > 0 && qty > availableStock) {
+        playOutOfStockAlertTone();
+        showAppToast(`⚠️ Maximum available stock is ${availableStock} ${prod.unit || 'units'}! Setting to ${availableStock}.`, 'warning');
+        item.quantity = availableStock;
+        renderCart();
+        return;
+      }
+
+      item.quantity = Number.isInteger(qty) ? qty : +(qty.toFixed(3));
+      renderCart();
+      showAppToast(`✓ Quantity updated to ${item.quantity}`, 'check_circle');
+    }
+
     function updateCartQty(index, delta) {
       if (!cart[index]) return;
       const item = cart[index];
@@ -8710,10 +8804,16 @@
                 <p class="text-[10px] text-slate-500 mt-0.5 font-medium">Rate: ₹${Number(item.price).toFixed(2)} / pc</p>
               </div>
 
-              <!-- Action Controls: Only piece count can be changed with + / - (e.g. 1 pc = ₹250, 2 pcs = ₹500) -->
+              <!-- Action Controls: Piece count with + / - and double-tap to directly specify quantity -->
               <div class="flex items-center gap-1.5 shrink-0">
                 <button type="button" onclick="updateCartQty(${idx}, -1)" class="w-7 h-7 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 text-sm font-black flex items-center justify-center active:scale-90 transition" title="Decrease Piece Count">－</button>
-                <span class="text-xs font-black px-1 text-center min-w-6 text-slate-900">${item.quantity} pc${item.quantity > 1 ? 's' : ''}</span>
+                <span id="cartQtyBadge_${idx}"
+                      onclick="handleCartQtyTap(${idx}, event)"
+                      ondblclick="promptSpecifyCartQty(${idx})"
+                      class="text-xs font-black px-1.5 py-0.5 rounded-lg bg-slate-100 hover:bg-emerald-50 text-slate-900 hover:text-emerald-700 border border-slate-200/80 hover:border-emerald-300 text-center min-w-[32px] cursor-pointer select-none transition active:scale-95"
+                      title="Double-tap to enter quantity directly">
+                  ${item.quantity} pc${item.quantity > 1 ? 's' : ''}
+                </span>
                 <button type="button" onclick="updateCartQty(${idx}, 1)" class="w-7 h-7 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-black flex items-center justify-center active:scale-90 transition shadow-xs" title="Increase Piece Count">＋</button>
                 
                 <span class="text-xs font-black text-slate-900 ml-1 min-w-[54px] text-right whitespace-nowrap">₹${lineTotal.toFixed(2)}</span>
