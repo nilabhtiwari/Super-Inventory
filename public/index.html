@@ -133,8 +133,8 @@
       position: absolute !important;
       inset: 0 !important;
       overflow: hidden !important;
-      background: #0D0E15 !important;
-      border-radius: 1.5rem !important;
+      background: transparent !important;
+      border-radius: inherit !important;
     }
     #liveBarcodeCameraScanner video,
     #modalLiveScannerContainer video {
@@ -146,7 +146,7 @@
       left: 0 !important;
       right: 0 !important;
       bottom: 0 !important;
-      border-radius: 1rem !important;
+      border-radius: inherit !important;
       display: block !important;
     }
     #liveBarcodeCameraScanner__scan_region,
@@ -873,11 +873,11 @@
       <!-- ============================================================ -->
       <div id="screen-billing" class="hidden space-y-3 -mt-[17px]">
         <!-- Clean Edge-to-Edge POS Barcode Scanner Viewfinder (Flush Directly Under Top Nav Bar, Sticky Intact On Scroll) -->
-        <div class="w-full bg-[#0D0E15] border-x border-b border-brand-surfaceBorder rounded-b-[28px] relative overflow-hidden flex flex-col items-center justify-center shadow-xl sticky -top-[1px] z-20">
+        <div class="w-full bg-[#0D0E15] border border-brand-surfaceBorder rounded-[24px] relative overflow-hidden flex flex-col items-center justify-center shadow-xl sticky -top-[1px] z-20">
           <!-- Video / Scanner Area: clean full view with no black cutoffs, reduced by 20% more for optimal vertical space -->
-          <div onclick="handleCameraBoxTap(event)" class="w-full h-[137px] relative flex items-center justify-center bg-[#0D0E15] overflow-hidden cursor-pointer" title="Tap to switch camera on • Double-tap to zoom">
+          <div onclick="handleCameraBoxTap(event)" class="w-full h-[137px] relative flex items-center justify-center bg-[#0D0E15] overflow-hidden cursor-pointer rounded-[24px]" title="Tap to switch camera on • Double-tap to zoom">
             <!-- Camera Video Feed Container (Full Bleed Edge-to-Edge) -->
-            <div id="liveBarcodeCameraScanner" class="w-full h-full absolute inset-0"></div>
+            <div id="liveBarcodeCameraScanner" class="w-full h-full absolute inset-0 rounded-[24px] overflow-hidden"></div>
             
             <!-- Sleek Minimalist Laser Scanning Line (Clean & Unobstructed - No Clunky Square Box) -->
             <div class="absolute inset-0 pointer-events-none z-10 flex flex-col items-center justify-center px-4">

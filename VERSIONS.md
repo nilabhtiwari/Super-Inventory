@@ -14,6 +14,12 @@ To inspect or restore any version:
 
 ### Releases
 
+#### [v1.0.1] - 2026-11-30
+- **Camera Corners & Viewfinder Rounding**:
+  - Eliminated sharp black corners around the camera viewfinder in Create Bill.
+  - Aligned inner video element, Html5Qrcode container, and outer card with matching smooth 24px rounded corners (ounded-[24px]).
+  - Removed black container background mismatch and synchronized CSS order-radius: inherit.
+
 #### [v1.0.0] - 2026-11-30
 - **Baseline Release**:
   - Modal improvements (removed / Size, default qty = 1, Pieces default unit, bright stock text, suppressed mobile on-screen keyboard).
