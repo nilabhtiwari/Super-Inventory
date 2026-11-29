@@ -2555,14 +2555,6 @@
 
         <!-- SECTION 3: QUANTITY SIZE & MEASUREMENT UNIT (Gram, Kg, Litre, ML, Pcs) -->
         <div class="space-y-2 p-3 bg-brand-surfaceElevated/60 border border-brand-surfaceBorder rounded-2xl">
-          <div class="flex items-center justify-between">
-            <label class="text-[10px] font-black uppercase tracking-wider text-brand-secondary flex items-center gap-1">
-              <span class="material-symbols-outlined text-sm">scale</span>
-              <span>3. Product Quantity / Size & Unit *</span>
-            </label>
-            <span class="text-[9.5px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20" id="addProdVariantBadge">100 g</span>
-          </div>
-
           <!-- Quantity Amount & Unit Selection -->
           <div class="grid grid-cols-12 gap-2">
             <!-- Numeric Quantity Size (e.g. 100, 250, 500, 1) -->
@@ -2594,7 +2586,6 @@
             <button type="button" onclick="selectAddProdUnitPill('L')" class="add-prod-unit-pill px-2.5 py-1 rounded-lg text-[10px] font-black border transition active:scale-95 bg-brand-surface text-slate-300 border-brand-surfaceBorder hover:border-slate-400" data-unit="L">L (Litre)</button>
             <button type="button" onclick="selectAddProdUnitPill('pcs')" class="add-prod-unit-pill px-2.5 py-1 rounded-lg text-[10px] font-black border transition active:scale-95 bg-brand-surface text-slate-300 border-brand-surfaceBorder hover:border-slate-400" data-unit="pcs">pcs (Piece)</button>
           </div>
-          <p class="text-[9.5px] text-brand-muted leading-tight">Specify exact quantity/weight so different sizes (e.g. 100g vs 500g) have their own correct prices.</p>
         </div>
 
         <!-- SECTION 4: SEPARATE BOX FOR PRICE -->
@@ -2602,7 +2593,7 @@
           <div class="flex items-center justify-between">
             <label class="text-[10px] font-black uppercase tracking-wider text-emerald-400 flex items-center gap-1">
               <span class="material-symbols-outlined text-sm">payments</span>
-              <span id="addProdPriceLabel">4. Price for 100 g (₹) *</span>
+              <span id="addProdPriceLabel">Price (₹) *</span>
             </label>
             <span class="text-[9px] font-bold text-brand-muted" id="addProdPriceUnitHint">Selling Price</span>
           </div>
@@ -8444,8 +8435,8 @@
       const variantStr = `${netQty} ${unit}`;
 
       if (badge) badge.innerText = variantStr;
-      if (priceLabel) priceLabel.innerText = `4. Price for ${variantStr} (₹) *`;
-      if (priceHint) priceHint.innerText = `Per ${variantStr}`;
+      if (priceLabel) priceLabel.innerText = 'Price (₹) *';
+      if (priceHint) priceHint.innerText = 'Selling Price';
     }
 
     function openAddProductModal(prefillQueryOrBarcode) {
