@@ -6914,6 +6914,8 @@
           if (currentCameraZoom > 1) {
             applyCameraZoom(currentCameraZoom, false);
           }
+          // Start auto-flashlight monitoring in low light
+          startBillingAutoTorchMonitoring();
         }
       } catch (err) {
         console.warn('Camera initiation notice:', err);
@@ -7134,6 +7136,7 @@
     }
 
     async function stopCameraBarcodeScanner() {
+      stopBillingAutoTorchMonitoring();
       updateCameraTorchUI(false);
       if (html5QrScannerInstance) {
         try {
@@ -7207,6 +7210,209 @@
       }
     }
 
+    // =========================================================================
+    // AUTO FLASHLIGHT / LOW-LIGHT DETECTION ENGINE FOR CAMERA BARCODE SCANNERS
+    // =========================================================================
+    let billingAutoTorchTimer = null;
+    let billingAutoTorchActive = false;
+    let billingManualTorchOverride = false;
+    let billingLowLightCounter = 0;
+    let billingHighLightCounter = 0;
+
+    let modalAutoTorchTimer = null;
+    let modalAutoTorchActive = false;
+    let modalManualTorchOverride = false;
+    let modalLowLightCounter = 0;
+    let modalHighLightCounter = 0;
+
+    // Shared offscreen sampling canvas (ultra-low CPU footprint: 32x32 pixels)
+    let autoTorchCanvas = null;
+    let autoTorchCtx = null;
+
+    function getAutoTorchSamplingCanvas() {
+      if (!autoTorchCanvas) {
+        autoTorchCanvas = document.createElement('canvas');
+        autoTorchCanvas.width = 32;
+        autoTorchCanvas.height = 32;
+        autoTorchCtx = autoTorchCanvas.getContext('2d', { willReadFrequently: true });
+      }
+      return { canvas: autoTorchCanvas, ctx: autoTorchCtx };
+    }
+
+    // Measure average relative luminance of current camera frame (0 to 255)
+    function measureVideoFrameBrightness(videoEl) {
+      if (!videoEl || videoEl.readyState < 2 || !videoEl.videoWidth || !videoEl.videoHeight) {
+        return null;
+      }
+      try {
+        const { canvas, ctx } = getAutoTorchSamplingCanvas();
+        if (!ctx) return null;
+        ctx.drawImage(videoEl, 0, 0, 32, 32);
+        const imgData = ctx.getImageData(0, 0, 32, 32);
+        const data = imgData.data;
+        let sumLuminance = 0;
+        const totalPixels = data.length / 4;
+        for (let i = 0; i < data.length; i += 4) {
+          // Standard ITU-R BT.601 relative luminance formula
+          const lum = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+          sumLuminance += lum;
+        }
+        return sumLuminance / totalPixels;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    // Auto-Torch monitoring loop for Billing Camera Scanner
+    function startBillingAutoTorchMonitoring() {
+      stopBillingAutoTorchMonitoring();
+      billingManualTorchOverride = false;
+      billingAutoTorchActive = false;
+      billingLowLightCounter = 0;
+      billingHighLightCounter = 0;
+
+      billingAutoTorchTimer = setInterval(async () => {
+        if (!isCameraScanningActive) {
+          stopBillingAutoTorchMonitoring();
+          return;
+        }
+        const container = document.getElementById('liveBarcodeCameraScanner');
+        const videoEl = container ? container.querySelector('video') : null;
+        if (!videoEl) return;
+
+        const stream = videoEl.srcObject;
+        const track = stream && stream.getVideoTracks ? stream.getVideoTracks()[0] : null;
+        if (!track) return;
+
+        try {
+          const caps = (typeof track.getCapabilities === 'function') ? track.getCapabilities() : {};
+          if (caps && caps.torch !== undefined && !caps.torch) {
+            return;
+          }
+        } catch (_) {}
+
+        const brightness = measureVideoFrameBrightness(videoEl);
+        if (brightness === null) return;
+
+        // Low light threshold (< 42/255) for 2 consecutive checks (~1.4s in dark)
+        if (brightness < 42) {
+          billingLowLightCounter++;
+          billingHighLightCounter = 0;
+          if (billingLowLightCounter >= 2 && !isCameraTorchOn && !billingManualTorchOverride) {
+            try {
+              await track.applyConstraints({ advanced: [{ torch: true }] });
+              updateCameraTorchUI(true);
+              billingAutoTorchActive = true;
+              showAppToast('💡 Low light detected: Auto-Flashlight On', 'flashlight_on', false, 2800);
+            } catch (e) {
+              console.warn('Auto torch apply notice:', e);
+            }
+          }
+        } else if (brightness > 115) {
+          billingHighLightCounter++;
+          billingLowLightCounter = 0;
+          if (billingHighLightCounter >= 3 && isCameraTorchOn && billingAutoTorchActive && !billingManualTorchOverride) {
+            try {
+              await track.applyConstraints({ advanced: [{ torch: false }] });
+              updateCameraTorchUI(false);
+              billingAutoTorchActive = false;
+              showAppToast('☀️ Adequate light: Auto-Flashlight Off', 'flashlight_off', false, 2400);
+            } catch (e) {
+              console.warn('Auto torch turn off notice:', e);
+            }
+          }
+        } else {
+          billingLowLightCounter = 0;
+          billingHighLightCounter = 0;
+        }
+      }, 700);
+    }
+
+    function stopBillingAutoTorchMonitoring() {
+      if (billingAutoTorchTimer) {
+        clearInterval(billingAutoTorchTimer);
+        billingAutoTorchTimer = null;
+      }
+      billingAutoTorchActive = false;
+      billingLowLightCounter = 0;
+      billingHighLightCounter = 0;
+    }
+
+    // Auto-Torch monitoring loop for Modal Add Product Camera Scanner
+    function startModalAutoTorchMonitoring() {
+      stopModalAutoTorchMonitoring();
+      modalManualTorchOverride = false;
+      modalAutoTorchActive = false;
+      modalLowLightCounter = 0;
+      modalHighLightCounter = 0;
+
+      modalAutoTorchTimer = setInterval(async () => {
+        if (!isModalCameraActive) {
+          stopModalAutoTorchMonitoring();
+          return;
+        }
+        const container = document.getElementById('modalLiveScannerContainer');
+        const videoEl = container ? container.querySelector('video') : null;
+        if (!videoEl) return;
+
+        const stream = videoEl.srcObject;
+        const track = stream && stream.getVideoTracks ? stream.getVideoTracks()[0] : null;
+        if (!track) return;
+
+        try {
+          const caps = (typeof track.getCapabilities === 'function') ? track.getCapabilities() : {};
+          if (caps && caps.torch !== undefined && !caps.torch) {
+            return;
+          }
+        } catch (_) {}
+
+        const brightness = measureVideoFrameBrightness(videoEl);
+        if (brightness === null) return;
+
+        // Low light threshold (< 42/255) for 2 consecutive checks (~1.4s in dark)
+        if (brightness < 42) {
+          modalLowLightCounter++;
+          modalHighLightCounter = 0;
+          if (modalLowLightCounter >= 2 && !isModalCameraTorchOn && !modalManualTorchOverride) {
+            try {
+              await track.applyConstraints({ advanced: [{ torch: true }] });
+              updateModalCameraTorchUI(true);
+              modalAutoTorchActive = true;
+              showAppToast('💡 Low light detected: Auto-Flashlight On', 'flashlight_on', false, 2800);
+            } catch (e) {
+              console.warn('Modal auto torch apply notice:', e);
+            }
+          }
+        } else if (brightness > 115) {
+          modalHighLightCounter++;
+          modalLowLightCounter = 0;
+          if (modalHighLightCounter >= 3 && isModalCameraTorchOn && modalAutoTorchActive && !modalManualTorchOverride) {
+            try {
+              await track.applyConstraints({ advanced: [{ torch: false }] });
+              updateModalCameraTorchUI(false);
+              modalAutoTorchActive = false;
+              showAppToast('☀️ Adequate light: Auto-Flashlight Off', 'flashlight_off', false, 2400);
+            } catch (e) {
+              console.warn('Modal auto torch turn off notice:', e);
+            }
+          }
+        } else {
+          modalLowLightCounter = 0;
+          modalHighLightCounter = 0;
+        }
+      }, 700);
+    }
+
+    function stopModalAutoTorchMonitoring() {
+      if (modalAutoTorchTimer) {
+        clearInterval(modalAutoTorchTimer);
+        modalAutoTorchTimer = null;
+      }
+      modalAutoTorchActive = false;
+      modalLowLightCounter = 0;
+      modalHighLightCounter = 0;
+    }
+
     // Flashlight / Torch Controller for Billing Camera
     function updateCameraTorchUI(isOn) {
       isCameraTorchOn = isOn;
@@ -7255,6 +7461,9 @@
           advanced: [{ torch: nextState }]
         });
         updateCameraTorchUI(nextState);
+        // User manually intervened, respect manual preference
+        billingManualTorchOverride = true;
+        billingAutoTorchActive = false;
         showAppToast(nextState ? 'Flashlight Switched On' : 'Flashlight Switched Off', nextState ? 'flashlight_on' : 'flashlight_off');
       } catch (err) {
         console.warn('Torch toggle notice:', err);
@@ -8012,6 +8221,9 @@
           advanced: [{ torch: nextState }]
         });
         updateModalCameraTorchUI(nextState);
+        // User manually intervened, respect manual preference
+        modalManualTorchOverride = true;
+        modalAutoTorchActive = false;
         showAppToast(nextState ? 'Flashlight Switched On' : 'Flashlight Switched Off', nextState ? 'flashlight_on' : 'flashlight_off');
       } catch (err) {
         console.warn('Modal torch toggle notice:', err);
@@ -8183,6 +8395,8 @@
             if (currentModalCameraZoom > 1) {
               applyCameraZoom(currentModalCameraZoom, true);
             }
+            // Start auto-flashlight monitoring in low light
+            startModalAutoTorchMonitoring();
           }
         }
       } catch (err) {
@@ -8193,6 +8407,7 @@
     }
 
     async function stopModalLiveCamera() {
+      stopModalAutoTorchMonitoring();
       updateModalCameraTorchUI(false);
       if (modalCameraScannerInstance) {
         try {
