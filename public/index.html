@@ -907,14 +907,14 @@
           </div>
         </div>
 
-        <!-- ⚡ DIRECT BARCODE SCANNER GUN & MANUAL INPUT (Reduced vertical height by 15%, no camera overlap) -->
-        <div class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 shadow-xs flex items-center gap-2 mt-2.5">
-          <div class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-            <span class="material-symbols-outlined text-base">barcode_scanner</span>
+        <!-- ⚡ DIRECT BARCODE SCANNER GUN & MANUAL INPUT (Reduced vertical height by 15% more) -->
+        <div class="bg-white border border-slate-200 rounded-xl px-2.5 py-1 shadow-xs flex items-center gap-2 mt-2">
+          <div class="w-6 h-6 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-sm">barcode_scanner</span>
           </div>
           <input type="text" id="billingDirectBarcodeInput" 
                  placeholder="Type / scan barcode (e.g. 8901030762100)..." 
-                 class="w-full bg-transparent text-xs font-semibold text-slate-800 placeholder:text-slate-400 outline-none leading-tight" 
+                 class="w-full bg-transparent text-xs font-semibold text-slate-800 placeholder:text-slate-400 outline-none leading-none py-0.5" 
                  onkeydown="if(event.key === 'Enter'){ const val=this.value.trim(); if(val){ processScannedBarcode(val); this.value=''; } }">
         </div>
 

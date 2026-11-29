@@ -1,6 +1,6 @@
 ﻿# Version History & Releases
 
-This file tracks all milestones and releases. Every release is tagged in Git (e.g. 1.0.0, 1.0.1, 1.0.2), allowing instant rollback to any exact previous state at any time.
+This file tracks all milestones and releases. Every release is tagged in Git (e.g. 1.0.0, 1.0.1, 1.0.2, 1.0.3), allowing instant rollback to any exact previous state at any time.
 
 ---
 
@@ -13,6 +13,10 @@ To inspect or restore any version:
 ---
 
 ### Releases
+
+#### [v1.0.3] - 2026-11-30
+- **Compact Barcode Input**:
+  - Reduced vertical height of 'Type / scan barcode' section by an additional 15% (py-1, w-6 h-6 icon badge, tight vertical alignment).
 
 #### [v1.0.2] - 2026-11-30
 - **Fix Barcode Input Overlap & Compact Search**:
