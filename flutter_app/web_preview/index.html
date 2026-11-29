@@ -2553,14 +2553,14 @@
                  oninput="updateAddProdVariantPreview()" />
         </div>
 
-        <!-- SECTION 3: QUANTITY & MEASUREMENT UNIT (Gram, Kg, Litre, ML, Pcs) -->
+        <!-- SECTION 3: QUANTITY & MEASUREMENT UNIT (Pieces, Gram, Kg, Litre, ML) -->
         <div class="space-y-1.5 p-3 bg-brand-surfaceElevated/60 border border-brand-surfaceBorder rounded-2xl">
           <div class="flex items-center justify-between">
             <label class="text-[10px] font-black uppercase tracking-wider text-brand-secondary flex items-center gap-1">
               <span class="material-symbols-outlined text-sm">scale</span>
-              <span>Quantity (g, kg, ml, L) *</span>
+              <span>Quantity (Pieces, g, kg, ml, L) *</span>
             </label>
-            <span class="text-[9.5px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20" id="addProdVariantBadge">1 g</span>
+            <span class="text-[9.5px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20" id="addProdVariantBadge">1 Pieces</span>
           </div>
           <!-- Quantity Amount & Unit Dropdown -->
           <div class="grid grid-cols-12 gap-2">
@@ -2574,11 +2574,11 @@
             <!-- Unit Selector Dropdown -->
             <div class="col-span-7">
               <select id="addProdUnit" onchange="setAddProdUnitFromSelect(this.value)" class="w-full bg-brand-surface border border-brand-surfaceBorder rounded-xl px-2.5 py-2 text-xs font-bold text-white outline-none focus:border-brand-primary transition">
+                <option value="pcs" selected class="bg-slate-900 text-white">Pieces</option>
                 <option value="g" class="bg-slate-900 text-white">g (Grams)</option>
                 <option value="kg" class="bg-slate-900 text-white">kg (Kilograms)</option>
                 <option value="ml" class="bg-slate-900 text-white">ml (Millilitres)</option>
                 <option value="L" class="bg-slate-900 text-white">L (Litres)</option>
-                <option value="pcs" class="bg-slate-900 text-white">pcs (Pieces / Unit)</option>
                 <option value="pack" class="bg-slate-900 text-white">pack (Pack)</option>
               </select>
             </div>
@@ -8466,7 +8466,7 @@
       if (priceInput) priceInput.value = '';
       if (netQtyInput) netQtyInput.value = '1';
       if (qtyInput) qtyInput.value = '1';
-      selectAddProdUnitPill('g');
+      selectAddProdUnitPill('pcs');
       updateAddProdVariantPreview();
 
       const hintEl = document.getElementById('addProdBarcodeMatchHint');
@@ -9119,7 +9119,7 @@
       const price = parseFloat(document.getElementById('addProdPrice')?.value || '0');
       const netQtyVal = parseFloat(document.getElementById('addProdNetQty')?.value || '1');
       const netQty = isNaN(netQtyVal) ? 1 : netQtyVal;
-      const unit = document.getElementById('addProdUnit')?.value || 'g';
+      const unit = document.getElementById('addProdUnit')?.value || 'pcs';
       const qtyInputVal = parseFloat(document.getElementById('addProdQty')?.value || '1');
       const qty = isNaN(qtyInputVal) ? 1 : qtyInputVal;
       const gst = 5.0;
