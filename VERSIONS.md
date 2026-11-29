@@ -1,6 +1,6 @@
 ﻿# Version History & Releases
 
-This file tracks all milestones and releases. Every release is tagged in Git (e.g. 1.0.0, 1.0.1, 1.0.2, 1.0.3), allowing instant rollback to any exact previous state at any time.
+This file tracks all milestones and releases. Every release is tagged in Git (e.g. 1.0.0, 1.0.1, 1.0.2, 1.0.3, 1.0.4), allowing instant rollback to any exact previous state at any time.
 
 ---
 
@@ -13,6 +13,10 @@ To inspect or restore any version:
 ---
 
 ### Releases
+
+#### [v1.0.4] - 2026-11-30
+- **Camera Viewfinder Height Adjustment**:
+  - Increased camera vertical height by 5% (from 137px to 144px) for slightly wider barcode scanning comfort in Create Bill.
 
 #### [v1.0.3] - 2026-11-30
 - **Compact Barcode Input**:
