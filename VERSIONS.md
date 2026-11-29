@@ -1,6 +1,6 @@
 ﻿# Version History & Releases
 
-This file tracks all milestones and releases. Every release is tagged in Git (e.g. 1.0.0, 1.0.1, 1.0.2, 1.0.3, 1.0.4), allowing instant rollback to any exact previous state at any time.
+This file tracks all milestones and releases. Every release is tagged in Git (e.g. 1.0.0, 1.0.1, 1.0.2, 1.0.3, 1.0.4, 1.0.5), allowing instant rollback to any exact previous state at any time.
 
 ---
 
@@ -13,6 +13,10 @@ To inspect or restore any version:
 ---
 
 ### Releases
+
+#### [v1.0.5] - 2026-11-30
+- **Input Block Spacing**:
+  - Slid down the 'Type / scan barcode' input block with increased top margin (mt-4) to eliminate visual crowding and any feeling of overlap beneath the camera viewfinder.
 
 #### [v1.0.4] - 2026-11-30
 - **Camera Viewfinder Height Adjustment**:
