@@ -2554,8 +2554,15 @@
         </div>
 
         <!-- SECTION 3: QUANTITY SIZE & MEASUREMENT UNIT (Gram, Kg, Litre, ML, Pcs) -->
-        <div class="space-y-2 p-3 bg-brand-surfaceElevated/60 border border-brand-surfaceBorder rounded-2xl">
-          <!-- Quantity Amount & Unit Selection -->
+        <div class="space-y-1.5 p-3 bg-brand-surfaceElevated/60 border border-brand-surfaceBorder rounded-2xl">
+          <div class="flex items-center justify-between">
+            <label class="text-[10px] font-black uppercase tracking-wider text-brand-secondary flex items-center gap-1">
+              <span class="material-symbols-outlined text-sm">scale</span>
+              <span>3. Quantity / Size (g, kg, ml, L) *</span>
+            </label>
+            <span class="text-[9.5px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20" id="addProdVariantBadge">100 g</span>
+          </div>
+          <!-- Quantity Amount & Unit Dropdown -->
           <div class="grid grid-cols-12 gap-2">
             <!-- Numeric Quantity Size (e.g. 100, 250, 500, 1) -->
             <div class="col-span-5 relative">
@@ -2575,16 +2582,6 @@
                 <option value="pack" class="bg-slate-900 text-white">pack (Pack)</option>
               </select>
             </div>
-          </div>
-
-          <!-- Quick 1-Tap Unit Pills for Fast Selection -->
-          <div class="flex items-center gap-1.5 pt-0.5 overflow-x-auto no-scrollbar">
-            <span class="text-[9px] font-bold text-brand-muted uppercase shrink-0">Unit:</span>
-            <button type="button" onclick="selectAddProdUnitPill('g')" class="add-prod-unit-pill px-2.5 py-1 rounded-lg text-[10px] font-black border transition active:scale-95 bg-emerald-500/20 text-emerald-300 border-emerald-500/40" data-unit="g">g (Gram)</button>
-            <button type="button" onclick="selectAddProdUnitPill('kg')" class="add-prod-unit-pill px-2.5 py-1 rounded-lg text-[10px] font-black border transition active:scale-95 bg-brand-surface text-slate-300 border-brand-surfaceBorder hover:border-slate-400" data-unit="kg">kg (Kilogram)</button>
-            <button type="button" onclick="selectAddProdUnitPill('ml')" class="add-prod-unit-pill px-2.5 py-1 rounded-lg text-[10px] font-black border transition active:scale-95 bg-brand-surface text-slate-300 border-brand-surfaceBorder hover:border-slate-400" data-unit="ml">ml (Millilitre)</button>
-            <button type="button" onclick="selectAddProdUnitPill('L')" class="add-prod-unit-pill px-2.5 py-1 rounded-lg text-[10px] font-black border transition active:scale-95 bg-brand-surface text-slate-300 border-brand-surfaceBorder hover:border-slate-400" data-unit="L">L (Litre)</button>
-            <button type="button" onclick="selectAddProdUnitPill('pcs')" class="add-prod-unit-pill px-2.5 py-1 rounded-lg text-[10px] font-black border transition active:scale-95 bg-brand-surface text-slate-300 border-brand-surfaceBorder hover:border-slate-400" data-unit="pcs">pcs (Piece)</button>
           </div>
         </div>
 
