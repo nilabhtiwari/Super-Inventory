@@ -1,6 +1,6 @@
 ﻿# Version History & Releases
 
-This file tracks all milestones and releases. Every release is tagged in Git (e.g. 1.0.0, 1.0.1, 1.0.2, 1.0.3, 1.0.4, 1.0.5), allowing instant rollback to any exact previous state at any time.
+This file tracks all milestones and releases. Every release is tagged in Git (e.g. 1.0.0, 1.0.1, 1.0.2, 1.0.3, 1.0.4, 1.0.5, 1.0.6), allowing instant rollback to any exact previous state at any time.
 
 ---
 
@@ -13,6 +13,10 @@ To inspect or restore any version:
 ---
 
 ### Releases
+
+#### [v1.0.6] - 2026-11-30
+- **Border Gap Separation**:
+  - Added a clean border divider line and gap between the camera scanner card and the 'Type / scan barcode' input block to provide crisp visual separation.
 
 #### [v1.0.5] - 2026-11-30
 - **Real Version Number Display & Input Spacing**:
