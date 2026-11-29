@@ -213,9 +213,9 @@
     #bottomNav {
       flex-shrink: 0 !important;
       width: 100% !important;
-      height: 64px !important;
-      min-height: 64px !important;
-      max-height: 64px !important;
+      height: 51px !important;
+      min-height: 51px !important;
+      max-height: 51px !important;
       padding: 0 4px !important;
       background: var(--bg-surface) !important;
       border-top: 1px solid var(--border-surface) !important;
@@ -234,24 +234,24 @@
     }
 
     #bottomNav button.nav-item {
-      padding: 2px 0 !important;
+      padding: 1px 0 !important;
       margin: 0 !important;
       display: flex !important;
       flex-direction: column !important;
       align-items: center !important;
       justify-content: center !important;
-      gap: 1px !important;
+      gap: 0px !important;
     }
 
     #bottomNav .nav-icon-pill {
-      padding: 2px !important;
+      padding: 1.5px !important;
       display: flex !important;
       align-items: center !important;
       justify-content: center !important;
     }
 
     #bottomNav .material-symbols-outlined {
-      font-size: 20px !important;
+      font-size: 18px !important;
     }
 
     @font-face {
@@ -634,7 +634,7 @@
   <div id="smartphoneWrapper" class="theme-light flex flex-col relative transition-all duration-300" style="display:flex;flex-direction:column;overflow:hidden;background-color:#F8FAFC;">
 
     <!-- TOP APP BAR -->
-    <header id="phoneTopAppBar" class="hidden shrink-0 p-3.5 border-b border-brand-surfaceBorder flex items-center justify-between bg-brand-surface sticky top-0 z-30 shadow-sm" style="flex-shrink:0;">
+    <header id="phoneTopAppBar" class="hidden shrink-0 px-3.5 py-2.5 border-b border-brand-surfaceBorder flex items-center justify-between bg-brand-surface sticky top-0 z-30 shadow-sm" style="flex-shrink:0;">
       <!-- Top Left Store Title & Icon (Clickable Side Dropdown/Drawer) -->
       <div onclick="toggleStoreDrawer()" title="Store Menu" class="flex items-center gap-2.5 cursor-pointer p-1.5 rounded-xl hover:bg-brand-surfaceElevated transition active:scale-95 group">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-primary to-brand-secondary flex items-center justify-center text-white shadow-md shadow-brand-primary/20 group-hover:scale-105 transition shrink-0">
