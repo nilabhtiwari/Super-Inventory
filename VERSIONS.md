@@ -1,6 +1,6 @@
 ﻿# Version History & Releases
 
-This file tracks all milestones and releases. Every release is tagged in Git (e.g. 1.0.0, 1.0.1), allowing instant rollback to any exact previous state at any time.
+This file tracks all milestones and releases. Every release is tagged in Git (e.g. 1.0.0, 1.0.1, 1.0.2), allowing instant rollback to any exact previous state at any time.
 
 ---
 
@@ -13,6 +13,11 @@ To inspect or restore any version:
 ---
 
 ### Releases
+
+#### [v1.0.2] - 2026-11-30
+- **Fix Barcode Input Overlap & Compact Search**:
+  - Eliminated camera scanner overlap onto the barcode input field by providing clean spacing (mt-2.5).
+  - Reduced vertical height of both the Barcode Input section and Store Inventory Search section by 15% (py-1.5, h-7 icons).
 
 #### [v1.0.1] - 2026-11-30
 - **Camera Corners & Viewfinder Rounding**:

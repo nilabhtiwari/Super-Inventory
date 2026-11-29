@@ -907,22 +907,22 @@
           </div>
         </div>
 
-        <!-- ⚡ DIRECT BARCODE SCANNER GUN & MANUAL INPUT -->
-        <div class="bg-white border border-slate-200 rounded-2xl p-2.5 shadow-xs flex items-center gap-2">
-          <div class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-            <span class="material-symbols-outlined text-lg">barcode_scanner</span>
+        <!-- ⚡ DIRECT BARCODE SCANNER GUN & MANUAL INPUT (Reduced vertical height by 15%, no camera overlap) -->
+        <div class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 shadow-xs flex items-center gap-2 mt-2.5">
+          <div class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-base">barcode_scanner</span>
           </div>
           <input type="text" id="billingDirectBarcodeInput" 
                  placeholder="Type / scan barcode (e.g. 8901030762100)..." 
-                 class="w-full bg-transparent text-xs font-semibold text-slate-800 placeholder:text-slate-400 outline-none" 
+                 class="w-full bg-transparent text-xs font-semibold text-slate-800 placeholder:text-slate-400 outline-none leading-tight" 
                  onkeydown="if(event.key === 'Enter'){ const val=this.value.trim(); if(val){ processScannedBarcode(val); this.value=''; } }">
         </div>
 
-        <!-- 🔍 STORE INVENTORY LIVE SEARCH & 1-TAP ADD -->
+        <!-- 🔍 STORE INVENTORY LIVE SEARCH & 1-TAP ADD (Reduced vertical height by 15%) -->
         <div class="relative">
-          <div class="flex items-center gap-2 bg-white border border-slate-200 rounded-2xl px-3 py-2.5 shadow-xs focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-500/20 transition">
-            <span class="material-symbols-outlined text-slate-400 text-lg">search</span>
-            <input type="text" id="billingProductSearchInput" oninput="handleBillingProductSearch(this.value)" placeholder="Search store inventory (name or barcode)..." class="bg-transparent border-none outline-none text-xs w-full text-slate-800 placeholder:text-slate-400 font-medium" />
+          <div class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 shadow-xs focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-500/20 transition">
+            <span class="material-symbols-outlined text-slate-400 text-base">search</span>
+            <input type="text" id="billingProductSearchInput" oninput="handleBillingProductSearch(this.value)" placeholder="Search store inventory (name or barcode)..." class="bg-transparent border-none outline-none text-xs w-full text-slate-800 placeholder:text-slate-400 font-medium leading-tight" />
             <button onclick="clearBillingSearch()" id="billingSearchClearBtn" class="hidden text-slate-400 hover:text-slate-700 p-0.5">
               <span class="material-symbols-outlined text-sm">close</span>
             </button>
