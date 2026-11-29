@@ -15,8 +15,11 @@ To inspect or restore any version:
 ### Releases
 
 #### [v1.0.5] - 2026-11-30
-- **Input Block Spacing**:
-  - Slid down the 'Type / scan barcode' input block with increased top margin (mt-4) to eliminate visual crowding and any feeling of overlap beneath the camera viewfinder.
+- **Real Version Number Display & Input Spacing**:
+  - Replaced hardcoded dummy version in 'About Super Inventory' with the real release version (1.0.5).
+  - Added visible app release version in Store Side Drawer footer.
+  - Centrally managed APP_VERSION = 'v1.0.5' across web and Flutter apps.
+  - Slid down the 'Type / scan barcode' input block with increased top margin (mt-4) to eliminate visual crowding.
 
 #### [v1.0.4] - 2026-11-30
 - **Camera Viewfinder Height Adjustment**:

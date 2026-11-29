@@ -732,6 +732,7 @@
           <span class="material-symbols-outlined text-sm">logout</span>
           Log Out
         </button>
+        <p class="text-[10px] text-center text-slate-400 font-semibold mt-2.5 tracking-wide">Super Inventory <span id="drawerAppVersionBadge" class="text-emerald-600 font-bold">v1.0.5</span></p>
       </div>
     </div>
 
@@ -1511,7 +1512,7 @@
                 <span class="text-xs font-medium text-white">About Super Inventory</span>
               </div>
               <div class="flex items-center gap-1.5 text-[11px] text-emerald-400 font-bold">
-                <span>v2.1.0-STABLE</span>
+                <span id="appAboutVersionBadge">v1.0.5</span>
                 <span class="material-symbols-outlined text-brand-muted text-sm">chevron_right</span>
               </div>
             </div>
@@ -3048,6 +3049,9 @@
   </div>
 
   <script>
+    // Global Application Release Version
+    const APP_VERSION = 'v1.0.5';
+
     // Ensure Secure Context for Camera & Web APIs (Render / Cloud domains)
     if (window.location.protocol === 'http:' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
       window.location.href = window.location.href.replace('http:', 'https:');
