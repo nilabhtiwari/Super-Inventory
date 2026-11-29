@@ -8037,15 +8037,10 @@
         setTimeout(() => { if (feedback) feedback.innerText = ''; }, 3000);
       }
 
-      showAppToast(`🔍 Barcode Detected: ${decodedText}`, 'barcode_scanner');
+      showAppToast(`🔍 Barcode Detected: ${decodedText}`, 'barcode_scanner', false, 1500);
 
-      // Stop camera immediately so it does NOT scan in the background behind the modal!
+      // Keep camera scanning active continuously without switching it off
       isContinuousScanningMode = true;
-      try {
-        await stopCameraBarcodeScanner();
-      } catch (e) {
-        console.warn('Error pausing camera on scan:', e);
-      }
 
       // Process product in cart
       processScannedBarcode(decodedText);
@@ -8172,10 +8167,10 @@
         osc.stop(audioCtx.currentTime + 0.35);
       } catch (e) {}
 
-      // 1. Prominent toast notification for 4 seconds
-      showAppToast('PRODUCT NOT FOUND IN INVENTORY', 'warning', true, 4000);
+      // 1. Prominent toast notification for 2 seconds
+      showAppToast('PRODUCT NOT FOUND IN INVENTORY', 'warning', true, 2000);
 
-      // 2. Viewfinder instruction badge update
+      // 2. Viewfinder instruction badge update on live camera
       const badge = document.getElementById('scannerInstructionBadge');
       if (badge) {
         badge.innerHTML = `
@@ -8190,8 +8185,8 @@
       const statusText = document.getElementById('cameraStatusText');
       if (statusText) statusText.innerText = 'Item Not In Inventory';
 
-      // 4. Return to page for scanning after 4 seconds
-      setTimeout(async () => {
+      // 4. Reset badge and status after 2 seconds while camera stays ON continuously
+      setTimeout(() => {
         if (badge) {
           badge.innerHTML = '';
           badge.classList.add('hidden');
@@ -8206,14 +8201,14 @@
           directInput.focus();
         }
 
-        // Ensure camera scanner is active and ready for scanning next item
+        // Re-confirm camera is active for immediate next scan
         const billingScreen = document.getElementById('screen-billing');
         if (billingScreen && !billingScreen.classList.contains('hidden')) {
           if (!isCameraScanningActive) {
-            await startCameraBarcodeScanner();
+            startCameraBarcodeScanner();
           }
         }
-      }, 4000);
+      }, 2000);
     }
 
     // --- SINGLE-PAGE QUICK ADD SCANNED PRODUCT TO INVENTORY & BILL CONTROLLER ---
