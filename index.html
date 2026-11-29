@@ -1533,14 +1533,16 @@
           </button>
           <div class="text-center">
             <h2 class="text-sm font-black text-white">Business Insights</h2>
-            <p class="text-[10px] text-brand-muted">Performance overview for Main Branch</p>
+            <p class="text-[10px] text-brand-muted" id="finStoreBranchSubtitle">Performance overview for your Store</p>
           </div>
-          <div class="w-8"></div>
+          <button onclick="renderFinancialInsights()" class="p-2 rounded-xl bg-brand-surfaceElevated border border-brand-surfaceBorder text-brand-primaryContainer hover:bg-brand-surface transition flex items-center" title="Refresh Live Insights">
+            <span class="material-symbols-outlined text-lg">refresh</span>
+          </button>
         </div>
 
         <!-- Filter Selector -->
         <div class="flex justify-between items-center">
-          <span class="text-xs font-black text-white">Financial KPI Metrics</span>
+          <span class="text-xs font-black text-white" id="finPeriodTitle">Monthly Performance</span>
           <div class="p-1 bg-brand-surface border border-brand-surfaceBorder rounded-xl flex gap-1">
             <button onclick="setFinancialTab('monthly')" id="fin-btn-monthly" class="px-3 py-1 bg-brand-primary text-white font-bold text-xs rounded-lg shadow">Monthly</button>
             <button onclick="setFinancialTab('yearly')" id="fin-btn-yearly" class="px-3 py-1 text-brand-muted font-bold text-xs rounded-lg">Yearly</button>
@@ -1553,14 +1555,14 @@
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-1.5 text-brand-muted text-xs font-bold">
               <span class="material-symbols-outlined text-sm text-brand-primaryContainer">trending_up</span>
-              <span>Total Revenue</span>
+              <span id="finRevenueLabel">Total Revenue</span>
             </div>
             <span class="material-symbols-outlined text-2xl text-brand-primaryContainer opacity-40">payments</span>
           </div>
-          <h3 class="text-2xl font-black text-white mt-2" id="finGrossText">₹1,24,500.00</h3>
-          <p class="text-[11px] text-emerald-400 font-bold mt-1 flex items-center gap-1">
-            <span class="material-symbols-outlined text-xs">arrow_upward</span>
-            <span id="finGrowthText">+14.5% from last month</span>
+          <h3 class="text-2xl font-black text-white mt-2" id="finGrossText">₹0.00</h3>
+          <p class="text-[11px] text-emerald-400 font-bold mt-1 flex items-center gap-1" id="finGrowthWrapper">
+            <span class="material-symbols-outlined text-xs" id="finGrowthIcon">trending_flat</span>
+            <span id="finGrowthText">Based on live store transactions</span>
           </p>
         </div>
 
@@ -1575,26 +1577,26 @@
               </span>
               <span class="material-symbols-outlined text-lg text-brand-secondary opacity-40">account_balance_wallet</span>
             </div>
-            <h4 class="text-base font-black text-white mt-1.5" id="finProfitText">₹32,840.00</h4>
-            <p class="text-[10px] text-emerald-400 font-bold mt-0.5 flex items-center gap-0.5">
-              <span class="material-symbols-outlined text-[10px]">arrow_upward</span>
-              <span>+8.2% margin</span>
+            <h4 class="text-base font-black text-white mt-1.5" id="finProfitText">₹0.00</h4>
+            <p class="text-[10px] text-emerald-400 font-bold mt-0.5 flex items-center gap-0.5" id="finMarginWrapper">
+              <span class="material-symbols-outlined text-[10px]" id="finMarginIcon">percent</span>
+              <span id="finMarginText">0.0% margin</span>
             </p>
           </div>
 
-          <!-- Customer Reach -->
+          <!-- Customer Reach / Footfall -->
           <div class="p-3.5 bg-brand-surface border border-brand-surfaceBorder rounded-2xl relative overflow-hidden shadow-md">
             <div class="flex items-center justify-between text-brand-muted text-[11px] font-bold">
               <span class="flex items-center gap-1">
                 <span class="material-symbols-outlined text-xs text-brand-tertiary">groups</span>
                 Reach
               </span>
-              <span class="material-symbols-outlined text-lg text-brand-tertiary opacity-40">group_add</span>
+              <span class="material-symbols-outlined text-lg text-brand-tertiary opacity-40">receipt_long</span>
             </div>
-            <h4 class="text-base font-black text-white mt-1.5" id="finReachText">4,892</h4>
+            <h4 class="text-base font-black text-white mt-1.5" id="finReachText">0</h4>
             <p class="text-[10px] text-brand-tertiary font-bold mt-0.5 flex items-center gap-0.5">
-              <span class="material-symbols-outlined text-[10px]">arrow_upward</span>
-              <span>+2.1% footfall</span>
+              <span class="material-symbols-outlined text-[10px]">shopping_bag</span>
+              <span id="finReachSubtitle">0 total bills</span>
             </p>
           </div>
         </div>
@@ -1602,40 +1604,13 @@
         <!-- Main P&L Dual-Bar Chart -->
         <div class="p-4 bg-brand-surface border border-brand-surfaceBorder rounded-2xl space-y-3 shadow-md">
           <div class="flex justify-between items-center">
-            <h4 class="text-xs font-bold text-white">Profit & Loss Overview</h4>
-            <span class="material-symbols-outlined text-brand-muted text-base">more_horiz</span>
+            <h4 class="text-xs font-bold text-white" id="finChartHeading">Profit & Loss Overview</h4>
+            <span class="text-[10px] text-brand-muted font-bold" id="finChartPeriodBadge">Live Data</span>
           </div>
 
           <!-- Dual-Bar Chart Visualization -->
-          <div class="h-28 flex justify-around items-end pt-2 border-b border-brand-surfaceBorder pb-2" id="finBarChart">
-            <div class="flex flex-col items-center gap-1.5">
-              <div class="flex items-end gap-1">
-                <div class="w-3.5 h-12 bg-brand-primary rounded-t-sm"></div>
-                <div class="w-3.5 h-6 bg-brand-tertiary rounded-t-sm"></div>
-              </div>
-              <span class="text-[9px] text-brand-muted font-semibold">Jan</span>
-            </div>
-            <div class="flex flex-col items-center gap-1.5">
-              <div class="flex items-end gap-1">
-                <div class="w-3.5 h-16 bg-brand-primary rounded-t-sm"></div>
-                <div class="w-3.5 h-8 bg-brand-tertiary rounded-t-sm"></div>
-              </div>
-              <span class="text-[9px] text-brand-muted font-semibold">Feb</span>
-            </div>
-            <div class="flex flex-col items-center gap-1.5">
-              <div class="flex items-end gap-1">
-                <div class="w-3.5 h-14 bg-brand-primary rounded-t-sm"></div>
-                <div class="w-3.5 h-10 bg-brand-tertiary rounded-t-sm"></div>
-              </div>
-              <span class="text-[9px] text-brand-muted font-semibold">Mar</span>
-            </div>
-            <div class="flex flex-col items-center gap-1.5">
-              <div class="flex items-end gap-1">
-                <div class="w-3.5 h-20 bg-brand-primary rounded-t-sm shadow-md shadow-brand-primary/40"></div>
-                <div class="w-3.5 h-12 bg-brand-tertiary rounded-t-sm"></div>
-              </div>
-              <span class="text-[9px] text-brand-primaryContainer font-black">Apr</span>
-            </div>
+          <div class="h-32 flex justify-around items-end pt-2 border-b border-brand-surfaceBorder pb-2 overflow-x-auto gap-2" id="finBarChart">
+            <!-- Rendered dynamically from real invoice sales & COGS -->
           </div>
 
           <!-- Chart Legend -->
@@ -1645,8 +1620,8 @@
               <span class="text-[10px] text-brand-muted font-medium">Revenue</span>
             </div>
             <div class="flex items-center gap-1.5">
-              <span class="w-2.5 h-2.5 bg-brand-tertiary rounded-full"></span>
-              <span class="text-[10px] text-brand-muted font-medium">Expenses</span>
+              <span class="w-2.5 h-2.5 bg-amber-400 rounded-full"></span>
+              <span class="text-[10px] text-brand-muted font-medium">Cost / Expenses</span>
             </div>
           </div>
         </div>
@@ -1656,22 +1631,16 @@
           <div class="absolute -right-4 -top-4 w-16 h-16 bg-purple-200/40 rounded-full blur-xl"></div>
           <div>
             <h4 class="text-xs font-bold text-slate-900">Performance Insight</h4>
-            <p class="text-[10px] text-slate-500">AI-generated summary based on April's data.</p>
+            <p class="text-[10px] text-slate-500" id="finAiSubtitle">Real store analysis based on your recorded transactions.</p>
           </div>
 
-          <div class="space-y-2 text-xs">
-            <div class="p-2.5 bg-white/90 border border-purple-100 rounded-xl flex items-start gap-2 shadow-sm">
-              <span class="material-symbols-outlined text-purple-600 text-base mt-0.5">tips_and_updates</span>
-              <p class="text-[10px] text-slate-700 leading-tight">Revenue peaked in mid-April, driven by the spring promotional campaign. Consider repeating similar targeted offers.</p>
-            </div>
-            <div class="p-2.5 bg-white/90 border border-red-100 rounded-xl flex items-start gap-2 shadow-sm">
-              <span class="material-symbols-outlined text-red-500 text-base mt-0.5">warning</span>
-              <p class="text-[10px] text-slate-700 leading-tight">Operational expenses are trending 5% higher than projected. Review supply chain and supplier invoices.</p>
-            </div>
+          <div class="space-y-2 text-xs" id="finAiInsightsList">
+            <!-- Real dynamic actionable insights populated based on real sales -->
           </div>
 
-          <button onclick="alert('✓ Detailed P&L report exported to PDF!')" class="w-full py-2.5 bg-brand-primary hover:bg-brand-primaryGlow text-white text-xs font-bold rounded-xl shadow transition">
-            Generate Detailed Report
+          <button onclick="exportRealFinancialReport()" class="w-full py-2.5 bg-brand-primary hover:bg-brand-primaryGlow text-white text-xs font-bold rounded-xl shadow transition flex items-center justify-center gap-1.5 active:scale-95">
+            <span class="material-symbols-outlined text-sm">print</span>
+            <span>Print Financial P&L Summary</span>
           </button>
         </div>
       </div>
@@ -5793,67 +5762,451 @@
       }
     }
 
+    let activeFinancialTab = 'monthly';
+
     function setFinancialTab(tab) {
+      activeFinancialTab = tab || 'monthly';
       const btnMonthly = document.getElementById('fin-btn-monthly');
-      const btnQuarterly = document.getElementById('fin-btn-quarterly');
       const btnYearly = document.getElementById('fin-btn-yearly');
-      const label = document.getElementById('finPeriodLabel');
-      const gross = document.getElementById('finGrossText');
-      const profit = document.getElementById('finProfitText');
-      const margin = document.getElementById('finMarginText');
-      const cogs = document.getElementById('finCogsText');
-      const tax = document.getElementById('finTaxText');
-      const chart = document.getElementById('finBarChart');
+      if (btnMonthly) {
+        if (activeFinancialTab === 'monthly') {
+          btnMonthly.className = 'px-3 py-1 bg-brand-primary text-white font-bold text-xs rounded-lg shadow';
+        } else {
+          btnMonthly.className = 'px-3 py-1 text-brand-muted font-bold text-xs rounded-lg';
+        }
+      }
+      if (btnYearly) {
+        if (activeFinancialTab === 'yearly') {
+          btnYearly.className = 'px-3 py-1 bg-brand-primary text-white font-bold text-xs rounded-lg shadow';
+        } else {
+          btnYearly.className = 'px-3 py-1 text-brand-muted font-bold text-xs rounded-lg';
+        }
+      }
+      renderFinancialInsights();
+    }
 
-      btnMonthly.className = 'flex-1 py-1.5 text-brand-muted font-bold text-xs rounded-lg';
-      if (btnQuarterly) btnQuarterly.className = 'flex-1 py-1.5 text-brand-muted font-bold text-xs rounded-lg';
-      btnYearly.className = 'flex-1 py-1.5 text-brand-muted font-bold text-xs rounded-lg';
-
-      if (tab === 'monthly') {
-        btnMonthly.className = 'flex-1 py-1.5 bg-brand-primary text-white font-bold text-xs rounded-lg shadow';
-        label.innerText = "This Month Gross Revenue";
-        gross.innerText = '₹4,28,500.00';
-        profit.innerText = '₹1,12,040.00';
-        if (margin) margin.innerText = '26.1%';
-        if (cogs) cogs.innerText = '₹2,78,500.00';
-        if (tax) tax.innerText = '₹37,960.00';
-        chart.innerHTML = `
-          <div class="flex flex-col items-center gap-1.5"><div class="w-7 h-12 bg-gradient-to-t from-brand-primary to-brand-secondary rounded-t"></div><span class="text-[9px] text-brand-muted font-semibold">Week 1</span></div>
-          <div class="flex flex-col items-center gap-1.5"><div class="w-7 h-16 bg-gradient-to-t from-brand-primary to-brand-secondary rounded-t"></div><span class="text-[9px] text-brand-muted font-semibold">Week 2</span></div>
-          <div class="flex flex-col items-center gap-1.5"><div class="w-7 h-20 bg-gradient-to-t from-brand-primary to-brand-secondary rounded-t"></div><span class="text-[9px] text-brand-muted font-semibold">Week 3</span></div>
-          <div class="flex flex-col items-center gap-1.5"><div class="w-7 h-14 bg-gradient-to-t from-brand-primary to-brand-secondary rounded-t"></div><span class="text-[9px] text-brand-muted font-semibold">Week 4</span></div>
-        `;
-      } else if (tab === 'quarterly') {
-        if (btnQuarterly) btnQuarterly.className = 'flex-1 py-1.5 bg-brand-primary text-white font-bold text-xs rounded-lg shadow';
-        label.innerText = "This Quarter Gross Revenue";
-        gross.innerText = '₹12,85,500.00';
-        profit.innerText = '₹3,47,080.00';
-        if (margin) margin.innerText = '27.0%';
-        if (cogs) cogs.innerText = '₹8,35,500.00';
-        if (tax) tax.innerText = '₹1,02,920.00';
-        chart.innerHTML = `
-          <div class="flex flex-col items-center gap-1.5"><div class="w-8 h-14 bg-gradient-to-t from-brand-primary to-brand-secondary rounded-t"></div><span class="text-[9px] text-brand-muted font-semibold">Month 1</span></div>
-          <div class="flex flex-col items-center gap-1.5"><div class="w-8 h-18 bg-gradient-to-t from-brand-primary to-brand-secondary rounded-t"></div><span class="text-[9px] text-brand-muted font-semibold">Month 2</span></div>
-          <div class="flex flex-col items-center gap-1.5"><div class="w-8 h-22 bg-gradient-to-t from-brand-primary to-brand-secondary rounded-t"></div><span class="text-[9px] text-brand-muted font-semibold">Month 3</span></div>
-        `;
+    // Helper: Safely calculate cost of goods sold for an invoice line item
+    function calculateInvoiceCostOfGoods(inv) {
+      if (!inv) return 0;
+      let totalCost = 0;
+      if (inv.itemsList && Array.isArray(inv.itemsList) && inv.itemsList.length > 0) {
+        inv.itemsList.forEach(item => {
+          const qty = Number(item.quantity) || 1;
+          // Look up matching product in inventory catalog for cost price
+          const catalogItem = (typeof sampleProducts !== 'undefined' && Array.isArray(sampleProducts))
+            ? sampleProducts.find(p => p.barcode === item.barcode || (p.name && item.name && p.name.trim().toLowerCase() === item.name.trim().toLowerCase()))
+            : null;
+          let costPrice = 0;
+          if (catalogItem && catalogItem.cost_price !== undefined && !isNaN(Number(catalogItem.cost_price))) {
+            costPrice = Number(catalogItem.cost_price);
+          } else if (item.cost_price !== undefined && !isNaN(Number(item.cost_price))) {
+            costPrice = Number(item.cost_price);
+          } else {
+            // If cost price is not specifically configured, default conservatively to 70% of selling price (30% gross margin)
+            const sellPrice = Number(item.price) || 0;
+            costPrice = sellPrice > 0 ? (sellPrice * 0.7) : 0;
+          }
+          totalCost += costPrice * qty;
+        });
       } else {
-        btnYearly.className = 'flex-1 py-1.5 bg-brand-primary text-white font-bold text-xs rounded-lg shadow';
-        label.innerText = "Annual Gross Revenue (YTD)";
-        gross.innerText = '₹51,42,000.00';
-        profit.innerText = '₹14,39,760.00';
-        if (margin) margin.innerText = '28.0%';
-        if (cogs) cogs.innerText = '₹33,42,000.00';
-        if (tax) tax.innerText = '₹3,60,240.00';
-        chart.innerHTML = `
-          <div class="flex flex-col items-center gap-1.5"><div class="w-7 h-10 bg-gradient-to-t from-brand-primary to-brand-secondary rounded-t"></div><span class="text-[9px] text-brand-muted font-semibold">2023</span></div>
-          <div class="flex flex-col items-center gap-1.5"><div class="w-7 h-14 bg-gradient-to-t from-brand-primary to-brand-secondary rounded-t"></div><span class="text-[9px] text-brand-muted font-semibold">2024</span></div>
-          <div class="flex flex-col items-center gap-1.5"><div class="w-7 h-18 bg-gradient-to-t from-brand-primary to-brand-secondary rounded-t"></div><span class="text-[9px] text-brand-muted font-semibold">2025</span></div>
-          <div class="flex flex-col items-center gap-1.5"><div class="w-7 h-22 bg-gradient-to-t from-brand-primary to-brand-secondary rounded-t"></div><span class="text-[9px] text-brand-muted font-semibold">2026</span></div>
-        `;
+        const rev = Number(inv.total) || 0;
+        totalCost = rev * 0.7; // conservative standard retail baseline
+      }
+      return totalCost;
+    }
+
+    function renderFinancialInsights() {
+      // 1. Sync store name in subtitle
+      const subtitleEl = document.getElementById('finStoreBranchSubtitle');
+      const storeName = (document.getElementById('headerShopName')?.innerText) 
+                     || (document.getElementById('rcptShopName')?.innerText) 
+                     || 'Your Store';
+      if (subtitleEl) {
+        subtitleEl.innerText = `Real Performance overview for ${storeName}`;
+      }
+
+      const invoices = (typeof completedInvoices !== 'undefined' && Array.isArray(completedInvoices)) 
+        ? completedInvoices 
+        : [];
+
+      const now = new Date();
+      const currentYear = now.getFullYear();
+      const currentMonth = now.getMonth(); // 0-indexed (0 = Jan, 11 = Dec)
+
+      // 2. Monthly vs Yearly Filter Breakdown
+      let filteredInvoices = [];
+      let previousPeriodInvoices = [];
+      let periodLabel = 'This Month';
+      let chartBuckets = [];
+
+      const periodTitleEl = document.getElementById('finPeriodTitle');
+      const revenueLabelEl = document.getElementById('finRevenueLabel');
+      const chartHeadingEl = document.getElementById('finChartHeading');
+      const chartPeriodBadgeEl = document.getElementById('finChartPeriodBadge');
+
+      if (activeFinancialTab === 'monthly') {
+        const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        const currentMonthName = monthNames[currentMonth];
+        periodLabel = currentMonthName;
+        if (periodTitleEl) periodTitleEl.innerText = `${currentMonthName} ${currentYear} Overview`;
+        if (revenueLabelEl) revenueLabelEl.innerText = `Revenue (${currentMonthName})`;
+        if (chartHeadingEl) chartHeadingEl.innerText = `Weekly P&L (${currentMonthName})`;
+        if (chartPeriodBadgeEl) chartPeriodBadgeEl.innerText = '4 Weeks of Month';
+
+        // Current month invoices
+        filteredInvoices = invoices.filter(inv => {
+          const d = inv.date ? new Date(inv.date) : null;
+          return d && !isNaN(d.getTime()) && d.getFullYear() === currentYear && d.getMonth() === currentMonth;
+        });
+
+        // Previous month invoices for comparison
+        const prevMonthYear = currentMonth === 0 ? currentYear - 1 : currentYear;
+        const prevMonth = currentMonth === 0 ? 11 : currentMonth - 1;
+        previousPeriodInvoices = invoices.filter(inv => {
+          const d = inv.date ? new Date(inv.date) : null;
+          return d && !isNaN(d.getTime()) && d.getFullYear() === prevMonthYear && d.getMonth() === prevMonth;
+        });
+
+        // Split current month into 4 weeks: 1-7, 8-14, 15-21, 22-end
+        const weekBuckets = [
+          { label: 'Week 1', rev: 0, cost: 0 },
+          { label: 'Week 2', rev: 0, cost: 0 },
+          { label: 'Week 3', rev: 0, cost: 0 },
+          { label: 'Week 4', rev: 0, cost: 0 }
+        ];
+
+        filteredInvoices.forEach(inv => {
+          const d = new Date(inv.date);
+          const day = d.getDate();
+          const rev = Number(inv.total) || 0;
+          const cost = calculateInvoiceCostOfGoods(inv);
+          if (day <= 7) {
+            weekBuckets[0].rev += rev;
+            weekBuckets[0].cost += cost;
+          } else if (day <= 14) {
+            weekBuckets[1].rev += rev;
+            weekBuckets[1].cost += cost;
+          } else if (day <= 21) {
+            weekBuckets[2].rev += rev;
+            weekBuckets[2].cost += cost;
+          } else {
+            weekBuckets[3].rev += rev;
+            weekBuckets[3].cost += cost;
+          }
+        });
+        chartBuckets = weekBuckets;
+
+      } else {
+        // YEARLY TAB
+        periodLabel = `Year ${currentYear}`;
+        if (periodTitleEl) periodTitleEl.innerText = `Year ${currentYear} Overview (YTD)`;
+        if (revenueLabelEl) revenueLabelEl.innerText = `Revenue (${currentYear} YTD)`;
+        if (chartHeadingEl) chartHeadingEl.innerText = `Monthly P&L (${currentYear})`;
+        if (chartPeriodBadgeEl) chartPeriodBadgeEl.innerText = '12 Months (YTD)';
+
+        // Invoices for current year
+        filteredInvoices = invoices.filter(inv => {
+          const d = inv.date ? new Date(inv.date) : null;
+          return d && !isNaN(d.getTime()) && d.getFullYear() === currentYear;
+        });
+
+        // Invoices for previous year
+        previousPeriodInvoices = invoices.filter(inv => {
+          const d = inv.date ? new Date(inv.date) : null;
+          return d && !isNaN(d.getTime()) && d.getFullYear() === currentYear - 1;
+        });
+
+        const shortMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        chartBuckets = shortMonths.map(m => ({ label: m, rev: 0, cost: 0 }));
+
+        filteredInvoices.forEach(inv => {
+          const d = new Date(inv.date);
+          const m = d.getMonth();
+          if (m >= 0 && m < 12) {
+            chartBuckets[m].rev += Number(inv.total) || 0;
+            chartBuckets[m].cost += calculateInvoiceCostOfGoods(inv);
+          }
+        });
+      }
+
+      // 3. Compute Real Metrics
+      const totalRevenue = filteredInvoices.reduce((sum, inv) => sum + (Number(inv.total) || 0), 0);
+      const totalCost = filteredInvoices.reduce((sum, inv) => sum + calculateInvoiceCostOfGoods(inv), 0);
+      const netProfit = Math.max(0, totalRevenue - totalCost);
+      const profitMarginPct = totalRevenue > 0 ? ((netProfit / totalRevenue) * 100).toFixed(1) : '0.0';
+
+      const prevRevenue = previousPeriodInvoices.reduce((sum, inv) => sum + (Number(inv.total) || 0), 0);
+      let growthPctText = 'First period tracked';
+      let growthIsPositive = true;
+      let hasGrowth = false;
+
+      if (prevRevenue > 0) {
+        hasGrowth = true;
+        const diff = totalRevenue - prevRevenue;
+        const growth = ((diff / prevRevenue) * 100).toFixed(1);
+        if (diff >= 0) {
+          growthPctText = `+${growth}% vs previous period`;
+          growthIsPositive = true;
+        } else {
+          growthPctText = `${growth}% vs previous period`;
+          growthIsPositive = false;
+        }
+      } else if (totalRevenue > 0) {
+        growthPctText = `₹${totalRevenue.toFixed(0)} live sales this period`;
+        growthIsPositive = true;
+      } else {
+        growthPctText = 'No sales recorded yet this period';
+        growthIsPositive = true;
+      }
+
+      // Customer Reach = Total bills issued in this period
+      const reachCount = filteredInvoices.length;
+      const totalItemsSold = filteredInvoices.reduce((s, inv) => s + (Number(inv.items) || 1), 0);
+
+      // 4. Update UI KPI Cards
+      const grossEl = document.getElementById('finGrossText');
+      if (grossEl) {
+        grossEl.innerText = `₹${totalRevenue.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      }
+
+      const growthTextEl = document.getElementById('finGrowthText');
+      const growthIconEl = document.getElementById('finGrowthIcon');
+      const growthWrapperEl = document.getElementById('finGrowthWrapper');
+      if (growthTextEl) growthTextEl.innerText = growthPctText;
+      if (growthIconEl) {
+        growthIconEl.innerText = growthIsPositive ? 'arrow_upward' : 'arrow_downward';
+      }
+      if (growthWrapperEl) {
+        growthWrapperEl.className = `text-[11px] font-bold mt-1 flex items-center gap-1 ${growthIsPositive ? 'text-emerald-400' : 'text-rose-400'}`;
+      }
+
+      const profitEl = document.getElementById('finProfitText');
+      if (profitEl) {
+        profitEl.innerText = `₹${netProfit.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      }
+
+      const marginTextEl = document.getElementById('finMarginText');
+      if (marginTextEl) {
+        marginTextEl.innerText = `+${profitMarginPct}% margin`;
+      }
+
+      const reachEl = document.getElementById('finReachText');
+      if (reachEl) {
+        reachEl.innerText = reachCount.toLocaleString('en-IN');
+      }
+
+      const reachSubEl = document.getElementById('finReachSubtitle');
+      if (reachSubEl) {
+        reachSubEl.innerText = `${reachCount} bills (${totalItemsSold} items sold)`;
+      }
+
+      // 5. Render Dynamic Real P&L Dual-Bar Chart
+      const chartEl = document.getElementById('finBarChart');
+      if (chartEl) {
+        let maxVal = 0;
+        chartBuckets.forEach(b => {
+          if (b.rev > maxVal) maxVal = b.rev;
+          if (b.cost > maxVal) maxVal = b.cost;
+        });
+
+        if (maxVal === 0) {
+          // Empty state: clean zero state
+          chartEl.innerHTML = `
+            <div class="w-full h-full flex flex-col items-center justify-center text-center p-3 text-brand-muted">
+              <span class="material-symbols-outlined text-2xl mb-1 text-slate-500">bar_chart</span>
+              <p class="text-xs font-bold text-slate-400">No transactions recorded for ${periodLabel}</p>
+              <p class="text-[10px] text-slate-500">Generate bills with Express Billing to see live P&L bars</p>
+            </div>
+          `;
+        } else {
+          const maxBarPx = 90; // maximum bar height in pixels
+          chartEl.innerHTML = chartBuckets.map(b => {
+            const revHeight = maxVal > 0 ? Math.max(4, Math.round((b.rev / maxVal) * maxBarPx)) : 4;
+            const costHeight = maxVal > 0 ? Math.max(4, Math.round((b.cost / maxVal) * maxBarPx)) : 4;
+
+            return `
+              <div class="flex flex-col items-center gap-1.5 shrink-0 min-w-[34px]">
+                <div class="flex items-end gap-1 h-[95px] justify-center">
+                  <div style="height: ${revHeight}px;" class="w-3.5 bg-brand-primary rounded-t-sm shadow-sm transition-all" title="Revenue: ₹${b.rev.toFixed(2)}"></div>
+                  <div style="height: ${costHeight}px;" class="w-3.5 bg-amber-400 rounded-t-sm shadow-sm transition-all" title="Cost/Expenses: ₹${b.cost.toFixed(2)}"></div>
+                </div>
+                <span class="text-[9px] text-brand-muted font-semibold">${b.label}</span>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      // 6. Generate 100% Real, Data-Driven Performance Insights
+      const insightsListEl = document.getElementById('finAiInsightsList');
+      const aiSubtitleEl = document.getElementById('finAiSubtitle');
+      if (aiSubtitleEl) {
+        aiSubtitleEl.innerText = `Real store analysis based on your ${filteredInvoices.length} recorded bills in ${periodLabel}.`;
+      }
+
+      if (insightsListEl) {
+        if (filteredInvoices.length === 0) {
+          insightsListEl.innerHTML = `
+            <div class="p-2.5 bg-white/90 border border-slate-200 rounded-xl flex items-start gap-2 shadow-sm text-left">
+              <span class="material-symbols-outlined text-brand-primary text-base mt-0.5">info</span>
+              <div>
+                <p class="text-[10.5px] font-bold text-slate-800">Awaiting Store Activity</p>
+                <p class="text-[10px] text-slate-600 leading-tight mt-0.5">No sales recorded for ${periodLabel} yet. Create bills in Express Billing to unlock real-time profit and sales insights.</p>
+              </div>
+            </div>
+          `;
+        } else {
+          // Identify top selling product in this period
+          const itemSalesMap = {};
+          filteredInvoices.forEach(inv => {
+            if (inv.itemsList && Array.isArray(inv.itemsList)) {
+              inv.itemsList.forEach(it => {
+                const name = it.name || 'Store Item';
+                const qty = Number(it.quantity) || 1;
+                const amt = (Number(it.price) || 0) * qty;
+                if (!itemSalesMap[name]) itemSalesMap[name] = { qty: 0, amt: 0 };
+                itemSalesMap[name].qty += qty;
+                itemSalesMap[name].amt += amt;
+              });
+            }
+          });
+
+          let topItemName = '';
+          let topItemAmt = 0;
+          for (const [name, data] of Object.entries(itemSalesMap)) {
+            if (data.amt > topItemAmt) {
+              topItemAmt = data.amt;
+              topItemName = name;
+            }
+          }
+
+          // Payment mode breakdown
+          const payModeMap = {};
+          filteredInvoices.forEach(inv => {
+            const mode = inv.payMode || 'CASH';
+            payModeMap[mode] = (payModeMap[mode] || 0) + (Number(inv.total) || 0);
+          });
+          let dominantMode = 'CASH';
+          let maxModeAmt = 0;
+          for (const [m, amt] of Object.entries(payModeMap)) {
+            if (amt > maxModeAmt) {
+              maxModeAmt = amt;
+              dominantMode = m;
+            }
+          }
+
+          const avgBillValue = (totalRevenue / reachCount).toFixed(2);
+
+          let insightItems = [];
+
+          // Insight 1: Top Revenue driver
+          if (topItemName) {
+            insightItems.push(`
+              <div class="p-2.5 bg-white/90 border border-purple-100 rounded-xl flex items-start gap-2 shadow-sm text-left">
+                <span class="material-symbols-outlined text-purple-600 text-base mt-0.5">star</span>
+                <div>
+                  <p class="text-[10.5px] font-bold text-slate-800">Top Revenue Driver</p>
+                  <p class="text-[10px] text-slate-700 leading-tight mt-0.5">
+                    <b>${topItemName}</b> contributed <b>₹${topItemAmt.toFixed(2)}</b> (${((topItemAmt / totalRevenue) * 100).toFixed(1)}% of period sales). Keep this item adequately stocked.
+                  </p>
+                </div>
+              </div>
+            `);
+          }
+
+          // Insight 2: Basket size & payment habit
+          insightItems.push(`
+            <div class="p-2.5 bg-white/90 border border-emerald-100 rounded-xl flex items-start gap-2 shadow-sm text-left">
+              <span class="material-symbols-outlined text-emerald-600 text-base mt-0.5">payments</span>
+              <div>
+                <p class="text-[10.5px] font-bold text-slate-800">Average Basket & Preferred Payment</p>
+                <p class="text-[10px] text-slate-700 leading-tight mt-0.5">
+                  Average bill value is <b>₹${avgBillValue}</b>. Customers preferred <b>${dominantMode}</b> (₹${maxModeAmt.toFixed(2)} collected).
+                </p>
+              </div>
+            </div>
+          `);
+
+          // Insight 3: Profitability check
+          if (Number(profitMarginPct) > 20) {
+            insightItems.push(`
+              <div class="p-2.5 bg-white/90 border border-blue-100 rounded-xl flex items-start gap-2 shadow-sm text-left">
+                <span class="material-symbols-outlined text-blue-600 text-base mt-0.5">trending_up</span>
+                <div>
+                  <p class="text-[10.5px] font-bold text-slate-800">Healthy Margin</p>
+                  <p class="text-[10px] text-slate-700 leading-tight mt-0.5">
+                    Your estimated gross profit margin is solid at <b>${profitMarginPct}%</b> with ₹${netProfit.toFixed(2)} net margin across ${reachCount} orders.
+                  </p>
+                </div>
+              </div>
+            `);
+          } else {
+            insightItems.push(`
+              <div class="p-2.5 bg-white/90 border border-amber-100 rounded-xl flex items-start gap-2 shadow-sm text-left">
+                <span class="material-symbols-outlined text-amber-600 text-base mt-0.5">tips_and_updates</span>
+                <div>
+                  <p class="text-[10.5px] font-bold text-slate-800">Margin Optimization Tip</p>
+                  <p class="text-[10px] text-slate-700 leading-tight mt-0.5">
+                    Gross margin is currently <b>${profitMarginPct}%</b>. Review purchase supplier costs or consider bundling high-margin companion products.
+                  </p>
+                </div>
+              </div>
+            `);
+          }
+
+          insightsListEl.innerHTML = insightItems.join('');
+        }
       }
     }
 
-        function handleLogOut() {
+    // Export real store financial report
+    function exportRealFinancialReport() {
+      const storeName = document.getElementById('headerShopName')?.innerText || 'Super Inventory Store';
+      const revenue = document.getElementById('finGrossText')?.innerText || '₹0.00';
+      const profit = document.getElementById('finProfitText')?.innerText || '₹0.00';
+      const reach = document.getElementById('finReachText')?.innerText || '0';
+      const margin = document.getElementById('finMarginText')?.innerText || '0%';
+      const period = document.getElementById('finPeriodTitle')?.innerText || 'Store Performance';
+
+      const reportWindow = window.open('', '_blank', 'width=600,height=700');
+      if (!reportWindow) {
+        showAppToast('Please allow popups to print report', 'warning');
+        return;
+      }
+      reportWindow.document.write(`
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <title>Financial Report - ${storeName}</title>
+          <style>
+            body { font-family: monospace, sans-serif; padding: 24px; color: #111; max-width: 480px; margin: 0 auto; }
+            h2 { text-align: center; margin: 0 0 4px; }
+            p { text-align: center; margin: 0 0 16px; font-size: 12px; color: #555; }
+            .divider { border-top: 1px dashed #444; margin: 12px 0; }
+            .row { display: flex; justify-content: space-between; font-size: 13px; margin: 6px 0; }
+            .bold { font-weight: bold; }
+            .btn { display: block; width: 100%; padding: 10px; background: #059669; color: white; border: none; font-weight: bold; cursor: pointer; border-radius: 8px; margin-top: 20px; }
+            @media print { .btn { display: none; } }
+          </style>
+        </head>
+        <body>
+          <h2>${storeName}</h2>
+          <p>Financial Performance & P&L Statement<br>${period} • Generated on ${new Date().toLocaleDateString('en-IN')}</p>
+          <div class="divider"></div>
+          <div class="row"><span>Total Gross Revenue:</span><span class="bold">${revenue}</span></div>
+          <div class="row"><span>Estimated Net Profit:</span><span class="bold">${profit}</span></div>
+          <div class="row"><span>Profit Margin:</span><span class="bold">${margin}</span></div>
+          <div class="row"><span>Total Invoices / Reach:</span><span class="bold">${reach} Bills</span></div>
+          <div class="divider"></div>
+          <p style="text-align: left; font-size: 11px; margin-top: 10px;">Generated from live, verified billing transactions in Super Inventory POS.</p>
+          <button class="btn" onclick="window.print()">Print Report</button>
+        </body>
+        </html>
+      `);
+      reportWindow.document.close();
+    }
+
+    function handleLogOut() {
       const drawer = document.getElementById('storeDrawerOverlay');
       if (drawer && !drawer.classList.contains('hidden')) {
         drawer.classList.add('hidden');
@@ -6235,6 +6588,7 @@
       if (screenId === 'dashboard') renderDashboard();
       if (screenId === 'products') renderProducts();
       if (screenId === 'history') renderHistory();
+      if (screenId === 'finance') renderFinancialInsights();
       if (screenId === 'edit-profile' || screenId === 'receipt') refreshUpiDisplays();
 
       // Lifecycle hook for Live Camera Scanner
