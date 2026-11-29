@@ -8491,10 +8491,10 @@
         startModalLiveCamera();
       }, 100);
 
+      // Prevent mobile on-screen virtual keyboard from popping up and covering the camera scanner.
+      // If a barcode or product name is already pre-filled without camera, focus product name.
       setTimeout(() => {
-        if (!barcodeInput?.value) {
-          barcodeInput?.focus();
-        } else {
+        if (barcodeInput?.value && !nameInput?.value) {
           nameInput?.focus();
         }
       }, 150);
