@@ -2553,20 +2553,20 @@
                  oninput="updateAddProdVariantPreview()" />
         </div>
 
-        <!-- SECTION 3: QUANTITY SIZE & MEASUREMENT UNIT (Gram, Kg, Litre, ML, Pcs) -->
+        <!-- SECTION 3: QUANTITY & MEASUREMENT UNIT (Gram, Kg, Litre, ML, Pcs) -->
         <div class="space-y-1.5 p-3 bg-brand-surfaceElevated/60 border border-brand-surfaceBorder rounded-2xl">
           <div class="flex items-center justify-between">
             <label class="text-[10px] font-black uppercase tracking-wider text-brand-secondary flex items-center gap-1">
               <span class="material-symbols-outlined text-sm">scale</span>
-              <span>3. Quantity / Size (g, kg, ml, L) *</span>
+              <span>3. Quantity (g, kg, ml, L) *</span>
             </label>
-            <span class="text-[9.5px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20" id="addProdVariantBadge">100 g</span>
+            <span class="text-[9.5px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20" id="addProdVariantBadge">1 g</span>
           </div>
           <!-- Quantity Amount & Unit Dropdown -->
           <div class="grid grid-cols-12 gap-2">
-            <!-- Numeric Quantity Size (e.g. 100, 250, 500, 1) -->
+            <!-- Numeric Quantity (e.g. 1, 100, 250, 500) -->
             <div class="col-span-5 relative">
-              <input type="number" id="addProdNetQty" step="any" min="0.01" value="100" placeholder="100"
+              <input type="number" id="addProdNetQty" step="any" min="0.01" value="1" placeholder="1"
                      class="w-full bg-brand-surface border border-brand-surfaceBorder rounded-xl px-3 py-2 text-xs font-bold text-white placeholder:text-brand-muted outline-none focus:border-brand-primary transition font-mono"
                      oninput="updateAddProdVariantPreview()" />
             </div>
@@ -2610,7 +2610,7 @@
             </label>
             <span class="text-[9px] font-bold text-brand-muted">Number of packs on shelf</span>
           </div>
-          <input type="number" id="addProdQty" step="1" min="0" value="100" 
+          <input type="number" id="addProdQty" step="1" min="0" value="1" 
                  class="w-full bg-brand-surface border border-brand-surfaceBorder rounded-xl px-3 py-2 text-xs font-bold text-white placeholder:text-brand-muted outline-none focus:border-brand-primary transition font-mono" />
         </div>
 
@@ -8449,7 +8449,7 @@
       const deleteBtn = document.getElementById('deleteProdModalBtn');
 
       if (titleEl) titleEl.innerText = 'Add Product to Inventory';
-      if (subEl) subEl.innerText = 'Scan barcode or enter name, size & price';
+      if (subEl) subEl.innerText = 'Scan barcode or enter name & price';
       if (saveBtnText) saveBtnText.innerText = 'ADD TO INVENTORY';
       if (saveBtnIcon) saveBtnIcon.innerText = 'check_circle';
       if (deleteBtn) deleteBtn.classList.add('hidden');
@@ -8464,8 +8464,8 @@
       if (barcodeInput) barcodeInput.value = '';
       if (nameInput) nameInput.value = '';
       if (priceInput) priceInput.value = '';
-      if (netQtyInput) netQtyInput.value = '100';
-      if (qtyInput) qtyInput.value = '100';
+      if (netQtyInput) netQtyInput.value = '1';
+      if (qtyInput) qtyInput.value = '1';
       selectAddProdUnitPill('g');
       updateAddProdVariantPreview();
 
@@ -8531,7 +8531,7 @@
       if (barcodeInput) barcodeInput.value = prod.barcode || '';
       if (nameInput) nameInput.value = prod.name || '';
       if (priceInput) priceInput.value = prod.price !== undefined ? prod.price : '';
-      if (qtyInput) qtyInput.value = prod.qty !== undefined ? prod.qty : 100;
+      if (qtyInput) qtyInput.value = prod.qty !== undefined ? prod.qty : 1;
       
       let prodNetQty = prod.netQty;
       let prodUnit = prod.unit || 'pcs';
@@ -8542,7 +8542,7 @@
           const u = m[2].toLowerCase();
           prodUnit = (u === 'l' ? 'L' : u);
         } else {
-          prodNetQty = '100';
+          prodNetQty = '1';
         }
       }
       if (netQtyInput) netQtyInput.value = prodNetQty;
@@ -9117,11 +9117,11 @@
       const barcode = (document.getElementById('addProdBarcode')?.value || '').trim();
       const rawName = (document.getElementById('addProdName')?.value || '').trim();
       const price = parseFloat(document.getElementById('addProdPrice')?.value || '0');
-      const netQtyVal = parseFloat(document.getElementById('addProdNetQty')?.value || '100');
-      const netQty = isNaN(netQtyVal) ? 100 : netQtyVal;
+      const netQtyVal = parseFloat(document.getElementById('addProdNetQty')?.value || '1');
+      const netQty = isNaN(netQtyVal) ? 1 : netQtyVal;
       const unit = document.getElementById('addProdUnit')?.value || 'g';
-      const qtyInputVal = parseFloat(document.getElementById('addProdQty')?.value || '100');
-      const qty = isNaN(qtyInputVal) ? 100 : qtyInputVal;
+      const qtyInputVal = parseFloat(document.getElementById('addProdQty')?.value || '1');
+      const qty = isNaN(qtyInputVal) ? 1 : qtyInputVal;
       const gst = 5.0;
       const hsn = '1905';
 
