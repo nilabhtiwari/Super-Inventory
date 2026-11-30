@@ -1,6 +1,6 @@
 ﻿# Version History & Releases
 
-This file tracks all milestones and releases. Every release is tagged in Git (e.g. 1.0.0 - 1.0.9), allowing instant rollback to any exact previous state at any time.
+This file tracks all milestones and releases. Every release is tagged in Git (e.g. 1.0.0 - 1.1.0), allowing instant rollback to any exact previous state at any time.
 
 ---
 
@@ -13,6 +13,14 @@ To inspect or restore any version:
 ---
 
 ### Releases
+
+#### [v1.1.0] - 2026-11-30
+- **Persistent Billing Cart Across Navigation & Sessions**:
+  - Saved active in-progress billing cart items to isolated merchant storage (ACTIVE_CART_KEY).
+  - When merchant navigates to Add Product, Settings, or another screen, or closes/refreshes the app, or logs out and returns, the bill cart items remain intact and billing resumes smoothly.
+  - Maintained screen scroll positions across screen transitions so the billing position is preserved.
+- **Edit Profile Update Navigation**:
+  - Redirects the user directly to the Store Side Dropdown Menu (where profile options, quick links, and store actions are displayed) immediately upon saving changes in Edit Profile.
 
 #### [v1.0.9] - 2026-11-30
 - **Suppress Mobile On-Screen Keyboard on Continuous Scanning Error**:

@@ -3065,7 +3065,7 @@
 
   <script>
     // Global Application Release Version
-    const APP_VERSION = 'v1.0.9';
+    const APP_VERSION = 'v1.1.0';
 
     // Synchronize version badges across the application
     document.addEventListener('DOMContentLoaded', () => {
@@ -3593,7 +3593,36 @@
       promptModalCallback = null;
     }
 
-    let cart = [];
+    const ACTIVE_CART_KEY = 'super_inventory_active_cart';
+
+    function getStoredCart() {
+      try {
+        const key = getMerchantStorageKey(ACTIVE_CART_KEY);
+        const stored = localStorage.getItem(key);
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {
+        console.error('Error reading stored active cart:', e);
+      }
+      return [];
+    }
+
+    function saveCart() {
+      try {
+        const key = getMerchantStorageKey(ACTIVE_CART_KEY);
+        if (!cart || cart.length === 0) {
+          localStorage.removeItem(key);
+        } else {
+          localStorage.setItem(key, JSON.stringify(cart));
+        }
+      } catch (e) {
+        console.error('Error saving active cart:', e);
+      }
+    }
+
+    let cart = getStoredCart();
     let paymentMode = 'CASH';
     const COMPLETED_INVOICES_KEY = 'super_inventory_completed_invoices';
 
@@ -3636,8 +3665,8 @@
       // 2. Load this merchant's isolated invoice history
       completedInvoices = getStoredCompletedInvoices();
 
-      // 3. Clear active cart of previous session
-      cart = [];
+      // 3. Restore active in-progress billing cart from where the user left off
+      cart = getStoredCart();
       if (typeof renderCart === 'function') renderCart();
 
       // 4. Load merchant's store profile and sync all UI headers, drawer, receipts
@@ -5474,6 +5503,13 @@
       }
     }
 
+    function openStoreDrawer() {
+      const drawer = document.getElementById('storeSideDrawer');
+      const overlay = document.getElementById('storeDrawerOverlay');
+      if (drawer) drawer.classList.remove('hidden');
+      if (overlay) overlay.classList.remove('hidden');
+    }
+
     function toggleStoreDrawer() {
       const drawer = document.getElementById('storeSideDrawer');
       const overlay = document.getElementById('storeDrawerOverlay');
@@ -5770,15 +5806,25 @@
         profileOriginalSnapshot = getProfileFormValues();
         updateProfileDirtyWarning(false);
 
-        // Show confirmation popup at top and smoothly transition to settings
+        // Show confirmation popup and redirect directly to side drop down menu where profile options appear
         showAppToast('✓ Changes saved successfully!', 'verified', false);
-        switchScreen('settings', true);
+        switchScreen('dashboard', true);
+        setTimeout(() => {
+          if (typeof openStoreDrawer === 'function') {
+            openStoreDrawer();
+          }
+        }, 150);
       } catch (err) {
         console.error('Error in saveStitchProfileUpdates:', err);
         isProfileDirty = false;
         updateProfileDirtyWarning(false);
         showAppToast('✓ Changes saved successfully!', 'verified', false);
-        switchScreen('settings', true);
+        switchScreen('dashboard', true);
+        setTimeout(() => {
+          if (typeof openStoreDrawer === 'function') {
+            openStoreDrawer();
+          }
+        }, 150);
       }
     }
 
@@ -6653,10 +6699,18 @@
         }
       }
 
-      // Reset scroll position to top of mobile container
+      // Maintain and restore scroll positions when moving between screens (e.g. billing)
       const container = document.getElementById('screenContainer');
       if (container) {
-        container.scrollTop = 0;
+        if (!window._screenScrollPositions) window._screenScrollPositions = {};
+        if (previousScreen) {
+          window._screenScrollPositions[previousScreen] = container.scrollTop;
+        }
+        if (window._screenScrollPositions[screenId] !== undefined) {
+          container.scrollTop = window._screenScrollPositions[screenId];
+        } else {
+          container.scrollTop = 0;
+        }
       }
 
       // Update Bottom Navigation Bar Active Indicator
@@ -9507,6 +9561,9 @@
       if (subtotalEl) subtotalEl.innerText = `₹${totals.subtotal.toFixed(2)}`;
       if (gstEl) gstEl.innerText = `₹0.00`;
       if (grandTotalEl) grandTotalEl.innerText = `₹${totals.grandTotal.toFixed(2)}`;
+
+      // Automatically persist current cart so client can leave, refresh, or return without losing work
+      if (typeof saveCart === 'function') saveCart();
     }
 
     let activePayMode = 'CASH';
