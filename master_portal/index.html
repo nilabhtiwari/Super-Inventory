@@ -546,6 +546,36 @@
       }
     }
 
+    function extractProductWeightAndCleanName(rawName, existingWeight) {
+      let weight = (existingWeight || '').trim();
+      let name = (rawName || '').trim();
+
+      if (!weight) {
+        const bracketMatches = name.match(/\(([^)]+)\)/g);
+        if (bracketMatches) {
+          for (let i = bracketMatches.length - 1; i >= 0; i--) {
+            const inner = bracketMatches[i].slice(1, -1).trim();
+            if (/(\d+(?:\.\d+)?)\s*(?:g|kg|ml|l|gm|grams|litre|litres)\b/i.test(inner)) {
+              weight = inner;
+              break;
+            }
+          }
+        }
+        if (!weight) {
+          const inlineMatch = name.match(/(\d+(?:\.\d+)?)\s*(?:g|kg|ml|l|gm|grams|litre|litres)\b/i);
+          if (inlineMatch) weight = inlineMatch[0].trim();
+        }
+      }
+
+      let cleanName = name
+        .replace(/\s*\(\d+\s*pcs\)/gi, '')
+        .replace(/\s*\(\d+\s*(?:g|kg|ml|l|gm|grams)\)/gi, '')
+        .replace(/\s*\([^)]*\)\s*$/g, '')
+        .trim();
+
+      return { weight, cleanName: cleanName || name };
+    }
+
     // De-duplication: Consolidates identical barcodes across multiple stores into single clean records
     function processDeduplicatedMasterCatalog() {
       masterCatalogMap.clear();
@@ -554,20 +584,7 @@
         const barcode = String(p.barcode || '').trim();
         if (!barcode) return;
 
-        // Parse clean name and net weight from product record or title tags
-        let parsedWeight = p.net_weight || '';
-        let cleanName = p.name || '';
-
-        // If net_weight is empty, detect from title tag like (100g) or (500ml)
-        if (!parsedWeight) {
-          const m = cleanName.match(/\(([^)]*(?:g|kg|ml|l|gm|grams)[^)]*)\)/i);
-          if (m) {
-            parsedWeight = m[1].trim();
-          }
-        }
-
-        // Clean redundant bracket tags from title for standardized display
-        const displayCleanName = cleanName.replace(/\s*\([^)]*\)\s*$/g, '').trim() || cleanName;
+        const { weight: parsedWeight, cleanName: displayCleanName } = extractProductWeightAndCleanName(p.name, p.net_weight);
 
         const seller = rawStores.find(s => s.id === p.seller_id);
         const storeName = seller ? (seller.store_name || seller.owner_name || `Store #${p.seller_id}`) : `Store #${p.seller_id}`;
@@ -805,19 +822,14 @@
 
       tbody.innerHTML = storeItems.map((p, index) => {
         // Extract Net Weight from record or title
-        let netWeight = p.net_weight || '';
-        if (!netWeight) {
-          const m = (p.name || '').match(/\(([^)]*(?:g|kg|ml|l|gm|grams)[^)]*)\)/i);
-          if (m) netWeight = m[1].trim();
-        }
-
+        const { weight: netWeight, cleanName } = extractProductWeightAndCleanName(p.name, p.net_weight);
         const dateStr = p.created_at ? new Date(p.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '--';
 
         return `
           <tr class="hover:bg-slate-800/40 transition">
             <td class="py-2.5 px-4 text-center text-slate-500 font-mono text-[11px]">${index + 1}</td>
             <td class="py-2.5 px-4 font-mono font-bold text-emerald-400 select-all">${p.barcode || '--'}</td>
-            <td class="py-2.5 px-4 font-bold text-white">${p.name || '--'}</td>
+            <td class="py-2.5 px-4 font-bold text-white">${cleanName || p.name || '--'}</td>
             <td class="py-2.5 px-4">
               ${netWeight 
                 ? `<span class="px-2 py-0.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-bold text-[10.5px]">${netWeight}</span>`
@@ -955,12 +967,8 @@
 
       let csv = 'Barcode,Product Name,Net Weight,Price,Available Stock,Date Added\n';
       storeItems.forEach(p => {
-        let netWeight = p.net_weight || '';
-        if (!netWeight) {
-          const m = (p.name || '').match(/\(([^)]*(?:g|kg|ml|l|gm|grams)[^)]*)\)/i);
-          if (m) netWeight = m[1].trim();
-        }
-        csv += `"${p.barcode || ''}","${(p.name || '').replace(/"/g, '""')}","${netWeight}",${p.price || 0},${p.qty || 0},"${p.created_at || ''}"\n`;
+        const { weight: netWeight, cleanName } = extractProductWeightAndCleanName(p.name, p.net_weight);
+        csv += `"${p.barcode || ''}","${(cleanName || p.name || '').replace(/"/g, '""')}","${netWeight}",${p.price || 0},${p.qty || 0},"${p.created_at || ''}"\n`;
       });
 
       const blob = new Blob([csv], { type: 'text/csv' });
