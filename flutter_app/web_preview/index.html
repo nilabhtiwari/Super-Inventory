@@ -2496,37 +2496,42 @@
         <div class="space-y-2 p-3 bg-brand-surfaceElevated/60 border border-brand-surfaceBorder rounded-2xl">
           <div class="flex items-center justify-between">
             <label class="text-[10px] font-black uppercase tracking-wider text-brand-secondary flex items-center gap-1">
-              <span class="material-symbols-outlined text-sm">qr_code_scanner</span>
+              <span class="material-symbols-outlined text-sm">barcode_scanner</span>
               <span>Barcode Number *</span>
             </label>
           </div>
           
-          <!-- LIVE CAMERA VIEWFINDER (INSIDE MODAL: Clean Edge-to-Edge POS Scanner - Same as Create Bill) -->
-          <div id="modalBarcodeCameraBox" onclick="handleModalCameraBoxTap(event)" class="relative w-full h-52 bg-[#0D0E15] rounded-2xl overflow-hidden border border-emerald-500/40 shadow-inner flex flex-col justify-between cursor-pointer" title="Tap to switch camera on • Double-tap to zoom">
+          <!-- LIVE CAMERA VIEWFINDER (INSIDE MODAL: Clean Edge-to-Edge POS Scanner - Exact Match to Create Bill) -->
+          <div id="modalBarcodeCameraBox" onclick="handleModalCameraBoxTap(event)" class="w-full h-[144px] relative flex items-center justify-center bg-[#0D0E15] overflow-hidden cursor-pointer rounded-[24px] border border-brand-surfaceBorder shadow-xl" title="Tap to switch camera on • Double-tap to zoom">
             <!-- Html5Qrcode video render element (Full Bleed Edge-to-Edge) -->
-            <div id="modalLiveScannerContainer" class="w-full h-full absolute inset-0"></div>
+            <div id="modalLiveScannerContainer" class="w-full h-full absolute inset-0 rounded-[24px] overflow-hidden"></div>
             
             <!-- Sleek Minimalist Laser Scanning Line (Clean & Unobstructed - Exact Match to Create Bill) -->
             <div class="absolute inset-0 pointer-events-none z-10 flex flex-col items-center justify-center px-4">
               <div id="modalScannerLaserBeam" class="w-full max-w-[92%] h-0.5 bg-gradient-to-r from-transparent via-emerald-400 to-transparent shadow-[0_0_12px_#34d399] animate-pulse"></div>
+              <p id="modalScannerInstructionBadge" class="hidden camera-ui-text text-[10px] font-extrabold bg-slate-900/90 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/25 mt-3 shadow-xl tracking-wide flex items-center gap-1.5" style="color: #FFFFFF !important;"></p>
             </div>
 
-            <!-- Top Camera Controls: Torch + Camera Toggle Button (Same as Create Bill) -->
-            <div id="modalCameraControlsRow" class="absolute top-2.5 left-3 right-3 flex items-center justify-between z-20 pointer-events-auto">
-              <span id="modalCamStatusPill" class="camera-ui-text text-[10px] font-bold bg-slate-900/90 backdrop-blur-md border border-white/20 px-3 py-1 rounded-full text-white flex items-center gap-1.5 shadow-lg" style="color: #FFFFFF !important;">
-                <span id="modalCamStatusDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                <span id="modalCamStatusText" style="color: #FFFFFF !important;">Camera Active</span>
+            <!-- Top Left Status Dot: Green when active, Red when off (Exact Match to Create Bill) -->
+            <div class="absolute top-2.5 left-3 z-20 pointer-events-none flex items-center justify-center">
+              <span id="modalCamStatusPill" class="flex items-center justify-center w-4 h-4 bg-black/40 backdrop-blur-md rounded-full">
+                <span id="modalCamStatusDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
               </span>
-              <div class="flex items-center gap-1.5">
-                <button type="button" onclick="event.stopPropagation(); cycleModalCameraZoom();" id="modalCameraZoomBtn" class="px-2.5 py-1.5 bg-slate-900/90 hover:bg-slate-800 backdrop-blur-md border border-white/20 rounded-xl text-white transition active:scale-95 shadow flex items-center gap-1" style="color: #FFFFFF !important;" title="Maximize camera lens zoom (1x / 2x / 3x for small barcodes)">
+              <span id="modalCamStatusText" class="hidden"></span>
+            </div>
+
+            <!-- Top Right Camera Controls: Zoom + Torch + Camera Toggle Button (Clean borderless, no clunky borders - Exact Match to Create Bill) -->
+            <div id="modalCameraControlsRow" class="absolute top-2 right-2.5 flex items-center justify-end z-20 pointer-events-auto">
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="event.stopPropagation(); cycleModalCameraZoom();" id="modalCameraZoomBtn" class="px-2 py-1 bg-black/40 hover:bg-black/60 backdrop-blur-md rounded-lg text-white transition active:scale-95 flex items-center gap-0.5" style="color: #FFFFFF !important;" title="Maximize camera lens zoom (1x / 2x / 3x for small barcodes)">
                   <span class="material-symbols-outlined text-sm" style="color: #FFFFFF !important;">zoom_in</span>
-                  <span id="modalCameraZoomLabel" class="text-[10px] font-black tracking-wider" style="color: #FFFFFF !important;">1x</span>
+                  <span id="modalCameraZoomLabel" class="text-[9px] font-black tracking-wider" style="color: #FFFFFF !important;">1x</span>
                 </button>
-                <button type="button" onclick="event.stopPropagation(); toggleModalCameraTorch();" id="modalCameraTorchBtn" class="p-2 bg-slate-900/90 hover:bg-slate-800 backdrop-blur-md border border-white/20 rounded-xl text-white transition active:scale-95 shadow flex items-center justify-center" style="color: #FFFFFF !important;" title="Toggle Flashlight / Torch">
-                  <span class="material-symbols-outlined text-base" id="modalCameraTorchIcon" style="color: #FFFFFF !important;">flashlight_off</span>
+                <button type="button" onclick="event.stopPropagation(); toggleModalCameraTorch();" id="modalCameraTorchBtn" class="w-7 h-7 bg-black/40 hover:bg-black/60 backdrop-blur-md rounded-lg text-white transition active:scale-95 flex items-center justify-center" style="color: #FFFFFF !important;" title="Toggle Flashlight / Torch">
+                  <span class="material-symbols-outlined text-sm" id="modalCameraTorchIcon" style="color: #FFFFFF !important;">flashlight_off</span>
                 </button>
-                <button type="button" onclick="event.stopPropagation(); toggleModalLiveCamera();" id="modalCamToggleBtn" class="p-2 bg-slate-900/90 hover:bg-slate-800 backdrop-blur-md border border-white/20 rounded-xl text-white transition active:scale-95 shadow flex items-center justify-center" style="color: #FFFFFF !important;" title="Toggle Camera On / Off">
-                  <span class="material-symbols-outlined text-base" id="modalCamToggleIcon" style="color: #FFFFFF !important;">photo_camera</span>
+                <button type="button" onclick="event.stopPropagation(); toggleModalLiveCamera();" id="modalCamToggleBtn" class="w-7 h-7 bg-black/40 hover:bg-black/60 backdrop-blur-md rounded-lg text-white transition active:scale-95 flex items-center justify-center" style="color: #FFFFFF !important;" title="Toggle Camera On / Off">
+                  <span class="material-symbols-outlined text-sm" id="modalCamToggleIcon" style="color: #FFFFFF !important;">photo_camera</span>
                 </button>
               </div>
             </div>
@@ -8706,12 +8711,12 @@
       }
       if (btn) {
         if (isOn) {
-          btn.classList.add('bg-amber-500/20', 'border-amber-400', 'text-amber-300', 'shadow-[0_0_12px_rgba(245,158,11,0.5)]');
-          btn.classList.remove('bg-slate-900/90', 'border-white/20', 'text-white');
+          btn.classList.add('bg-amber-500/30', 'text-amber-300', 'shadow-[0_0_12px_rgba(245,158,11,0.5)]');
+          btn.classList.remove('bg-black/40', 'text-white');
           btn.title = 'Turn Flashlight Off';
         } else {
-          btn.classList.remove('bg-amber-500/20', 'border-amber-400', 'text-amber-300', 'shadow-[0_0_12px_rgba(245,158,11,0.5)]');
-          btn.classList.add('bg-slate-900/90', 'border-white/20', 'text-white');
+          btn.classList.remove('bg-amber-500/30', 'text-amber-300', 'shadow-[0_0_12px_rgba(245,158,11,0.5)]');
+          btn.classList.add('bg-black/40', 'text-white');
           btn.title = 'Turn Flashlight On';
         }
       }
@@ -8766,16 +8771,16 @@
         icon.innerText = isActive ? 'photo_camera' : 'no_photography';
       }
       if (dot) {
-        dot.className = isActive ? 'w-2 h-2 rounded-full bg-emerald-400 animate-ping' : 'w-2 h-2 rounded-full bg-rose-500';
+        dot.className = isActive ? 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]' : 'w-2 h-2 rounded-full bg-rose-500 shadow-[0_0_8px_#f43f5e]';
       }
       if (btn) {
         btn.title = isActive ? 'Turn Camera Off' : 'Turn Camera On';
         if (isActive) {
-          btn.classList.remove('text-rose-400', 'border-rose-500/40');
-          btn.classList.add('text-white', 'border-white/20');
+          btn.classList.remove('text-rose-400');
+          btn.classList.add('text-white');
         } else {
-          btn.classList.add('text-rose-400', 'border-rose-500/40');
-          btn.classList.remove('text-white', 'border-white/20');
+          btn.classList.add('text-rose-400');
+          btn.classList.remove('text-white');
         }
       }
       if (laser) {
