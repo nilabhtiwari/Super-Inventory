@@ -18,7 +18,7 @@
       "destination": "/master_portal/index.html"
     },
     {
-      "source": "/(.*)",
+      "source": "/((?!master-catalog|master-portal|master_portal).*)",
       "destination": "/index.html"
     }
   ],

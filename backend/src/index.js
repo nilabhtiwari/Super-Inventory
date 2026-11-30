@@ -76,8 +76,16 @@ app.get('*', (req, res, next) => {
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
   res.setHeader('Pragma', 'no-cache');
   res.setHeader('Expires', '0');
-  const indexPath = path.join(webPreviewDir, 'index.html');
+
   const fs = require('fs');
+  if (req.path === '/master-catalog' || req.path === '/master-portal' || req.path.startsWith('/master_portal')) {
+    const masterPath = path.join(__dirname, '../../master_portal/index.html');
+    if (fs.existsSync(masterPath)) {
+      return res.sendFile(masterPath);
+    }
+  }
+
+  const indexPath = path.join(webPreviewDir, 'index.html');
   if (fs.existsSync(indexPath)) {
     return res.sendFile(indexPath);
   }
