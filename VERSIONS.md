@@ -1,6 +1,6 @@
 ﻿# Version History & Releases
 
-This file tracks all milestones and releases. Every release is tagged in Git (e.g. 1.0.0 - 1.0.8), allowing instant rollback to any exact previous state at any time.
+This file tracks all milestones and releases. Every release is tagged in Git (e.g. 1.0.0 - 1.0.9), allowing instant rollback to any exact previous state at any time.
 
 ---
 
@@ -13,6 +13,11 @@ To inspect or restore any version:
 ---
 
 ### Releases
+
+#### [v1.0.9] - 2026-11-30
+- **Suppress Mobile On-Screen Keyboard on Continuous Scanning Error**:
+  - Removed accidental ocus() call on illingDirectBarcodeInput during 'PRODUCT NOT FOUND IN INVENTORY' event.
+  - Added immediate active element blur (document.activeElement.blur()) on scan not found so mobile virtual keyboard never pops up and continuous barcode scanning remains completely unobstructed.
 
 #### [v1.0.8] - 2026-11-30
 - **Disable Browser Picture-in-Picture (PiP)**:

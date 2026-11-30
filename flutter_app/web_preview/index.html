@@ -3065,7 +3065,7 @@
 
   <script>
     // Global Application Release Version
-    const APP_VERSION = 'v1.0.8';
+    const APP_VERSION = 'v1.0.9';
 
     // Synchronize version badges across the application
     document.addEventListener('DOMContentLoaded', () => {
@@ -8181,6 +8181,13 @@
     }
 
     function showProductNotFoundInInventory(barcode) {
+      // Immediately dismiss any on-screen keyboard so it never blocks the screen
+      try {
+        if (document.activeElement && typeof document.activeElement.blur === 'function') {
+          document.activeElement.blur();
+        }
+      } catch (e) {}
+
       // Audio cue for error / not found
       try {
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -8223,11 +8230,11 @@
         }
         if (statusText) statusText.innerText = 'Camera Active';
 
-        // Clear manual input if it was used
+        // Clear manual input if it was used (keep keyboard closed, do not force focus)
         const directInput = document.getElementById('billingDirectBarcodeInput');
         if (directInput) {
           directInput.value = '';
-          directInput.focus();
+          directInput.blur();
         }
 
         // Re-confirm camera is active for immediate next scan
