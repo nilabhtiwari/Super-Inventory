@@ -1,6 +1,6 @@
 ﻿# Version History & Releases
 
-This file tracks all milestones and releases. Every release is tagged in Git (e.g. 1.0.0, 1.0.1, 1.0.2, 1.0.3, 1.0.4, 1.0.5, 1.0.6), allowing instant rollback to any exact previous state at any time.
+This file tracks all milestones and releases. Every release is tagged in Git (e.g. 1.0.0, 1.0.1, 1.0.2, 1.0.3, 1.0.4, 1.0.5, 1.0.6, 1.0.7), allowing instant rollback to any exact previous state at any time.
 
 ---
 
@@ -13,6 +13,12 @@ To inspect or restore any version:
 ---
 
 ### Releases
+
+#### [v1.0.7] - 2026-11-30
+- **Minimalist Camera Controls & Status Indicator**:
+  - Removed bulky "Camera Active" text pill from the viewfinder.
+  - Added a clean status dot in the top-left corner: **green dot** when camera is ON, **red dot** when camera is OFF.
+  - Removed large clunky white borders around the zoom, flashlight, and camera on/off buttons for a sleek, borderless, semi-transparent backdrop aesthetic (g-black/40).
 
 #### [v1.0.6] - 2026-11-30
 - **Border Gap Separation**:
