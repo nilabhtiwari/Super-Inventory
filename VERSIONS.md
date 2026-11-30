@@ -1,6 +1,6 @@
 ﻿# Version History & Releases
 
-This file tracks all milestones and releases. Every release is tagged in Git (e.g. 1.0.0, 1.0.1, 1.0.2, 1.0.3, 1.0.4, 1.0.5, 1.0.6, 1.0.7), allowing instant rollback to any exact previous state at any time.
+This file tracks all milestones and releases. Every release is tagged in Git (e.g. 1.0.0 - 1.0.8), allowing instant rollback to any exact previous state at any time.
 
 ---
 
@@ -13,6 +13,11 @@ To inspect or restore any version:
 ---
 
 ### Releases
+
+#### [v1.0.8] - 2026-11-30
+- **Disable Browser Picture-in-Picture (PiP)**:
+  - Eliminated browser's native Picture-in-Picture prompt/overlay completely from both the Create Bill camera and the Add Product modal scanner using disablePictureInPicture API, disablepictureinpicture attribute, and WebKit media controls suppression.
+  - Centrally synchronized APP_VERSION = 'v1.0.8' across Settings and Drawer.
 
 #### [v1.0.7] - 2026-11-30
 - **Minimalist Camera Controls & Status Indicator**:

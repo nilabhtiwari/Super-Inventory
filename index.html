@@ -149,6 +149,14 @@
       border-radius: inherit !important;
       display: block !important;
     }
+    /* Suppress browser native picture-in-picture prompt button overlay */
+    video::-webkit-media-controls-picture-in-picture-button,
+    video::-webkit-media-controls-fullscreen-button {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
     #liveBarcodeCameraScanner__scan_region,
     #modalLiveScannerContainer__scan_region {
       width: 100% !important;
@@ -3057,7 +3065,15 @@
 
   <script>
     // Global Application Release Version
-    const APP_VERSION = 'v1.0.5';
+    const APP_VERSION = 'v1.0.8';
+
+    // Synchronize version badges across the application
+    document.addEventListener('DOMContentLoaded', () => {
+      const aboutBadge = document.getElementById('appAboutVersionBadge');
+      if (aboutBadge) aboutBadge.innerText = APP_VERSION;
+      const drawerBadge = document.getElementById('drawerAppVersionBadge');
+      if (drawerBadge) drawerBadge.innerText = APP_VERSION;
+    });
 
     // Ensure Secure Context for Camera & Web APIs (Render / Cloud domains)
     if (window.location.protocol === 'http:' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
@@ -7335,12 +7351,14 @@
         isContinuousScanningMode = true;
         updateCameraStatusUI(true, 'Live Scanner Active');
 
-        // Playsinline & video autoplay enforcement for mobile iOS / Android
+        // Playsinline & video autoplay enforcement for mobile iOS / Android (Disables browser Picture-in-Picture)
         const videoEl = container.querySelector('video');
         if (videoEl) {
           videoEl.setAttribute('playsinline', 'true');
           videoEl.setAttribute('webkit-playsinline', 'true');
           videoEl.setAttribute('autoplay', 'true');
+          videoEl.setAttribute('disablepictureinpicture', 'true');
+          videoEl.disablePictureInPicture = true;
           videoEl.muted = true;
           videoEl.play().catch(() => {});
           if (currentCameraZoom > 1) {
@@ -8810,13 +8828,15 @@
         isModalCameraActive = true;
         updateModalCameraStatusUI(true, 'Camera Active');
 
-        // Force mobile inline video playback
+        // Force mobile inline video playback (Disables browser Picture-in-Picture)
         if (container) {
           const videoEl = container.querySelector('video');
           if (videoEl) {
             videoEl.setAttribute('playsinline', 'true');
             videoEl.setAttribute('webkit-playsinline', 'true');
             videoEl.setAttribute('autoplay', 'true');
+            videoEl.setAttribute('disablepictureinpicture', 'true');
+            videoEl.disablePictureInPicture = true;
             videoEl.muted = true;
             videoEl.play().catch(() => {});
             if (currentModalCameraZoom > 1) {
