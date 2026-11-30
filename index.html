@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="h-full bg-slate-950 text-slate-100 antialiased">
+<html lang="en" class="h-full bg-slate-50 text-slate-900 antialiased">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,7 +14,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -24,13 +23,12 @@
           colors: {
             brand: {
               50: '#ecfdf5',
+              100: '#d1fae5',
               500: '#10b981',
               600: '#059669',
               700: '#047857',
-              900: '#064e3b',
-              surface: '#0f172a',
-              card: '#1e293b',
-              border: '#334155'
+              800: '#065f46',
+              900: '#064e3b'
             }
           }
         }
@@ -39,55 +37,55 @@
   </script>
   <style>
     .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
-    .custom-scroll::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.6); }
-    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(51, 65, 85, 0.8); border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-track { background: rgba(241, 245, 249, 0.8); }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(203, 213, 225, 0.9); border-radius: 9999px; }
     .custom-scroll::-webkit-scrollbar-thumb:hover { background: rgba(16, 185, 129, 0.6); }
   </style>
 </head>
-<body class="h-full flex flex-col font-sans select-none bg-slate-950 text-slate-100">
+<body class="h-full flex flex-col font-sans select-none bg-slate-50 text-slate-800">
 
   <!-- ============================================================ -->
   <!-- 1. MASTER PASSKEY GATEKEEPER LOCK (STRICT AUTHENTICATION) -->
   <!-- ============================================================ -->
-  <div id="authGatekeeper" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/95 backdrop-blur-xl">
-    <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-3xl p-8 shadow-2xl space-y-6 text-center animate-in fade-in zoom-in-95 duration-200">
+  <div id="authGatekeeper" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-md">
+    <div class="w-full max-w-md bg-white border border-slate-200 rounded-3xl p-8 shadow-2xl space-y-6 text-center animate-in fade-in zoom-in-95 duration-200">
       
-      <div class="mx-auto w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shadow-inner">
+      <div class="mx-auto w-16 h-16 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 shadow-sm">
         <span class="material-symbols-outlined text-3xl">admin_panel_settings</span>
       </div>
 
       <div class="space-y-1.5">
-        <h2 class="text-xl font-black tracking-tight text-white">Central Database Access</h2>
-        <p class="text-xs text-slate-400">Restricted Console • Publisher & Owner Verification Required</p>
+        <h2 class="text-xl font-black tracking-tight text-slate-900">Central Database Access</h2>
+        <p class="text-xs text-slate-500">Restricted Console • Publisher & Owner Verification Required</p>
       </div>
 
       <form onsubmit="handleMasterLogin(event)" class="space-y-4 text-left">
         <div class="space-y-1.5">
-          <label class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Master Secret Passkey</label>
+          <label class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Master Secret Passkey</label>
           <div class="relative flex items-center">
-            <span class="material-symbols-outlined absolute left-3.5 text-slate-500 text-lg">key</span>
+            <span class="material-symbols-outlined absolute left-3.5 text-slate-400 text-lg">key</span>
             <input type="password" id="masterPasskeyInput" placeholder="Enter master access key..." 
-                   class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-10 pr-10 py-3 text-sm font-mono text-white placeholder:text-slate-600 outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition" 
+                   class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-10 py-3 text-sm font-mono text-slate-900 placeholder:text-slate-400 outline-none focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition" 
                    autocomplete="current-password" autofocus />
-            <button type="button" onclick="togglePasskeyVisibility()" class="absolute right-3 text-slate-500 hover:text-slate-300">
+            <button type="button" onclick="togglePasskeyVisibility()" class="absolute right-3 text-slate-400 hover:text-slate-600">
               <span class="material-symbols-outlined text-lg" id="passkeyEyeIcon">visibility</span>
             </button>
           </div>
-          <p id="authErrorMsg" class="hidden text-xs font-semibold text-rose-400 flex items-center gap-1 mt-1">
+          <p id="authErrorMsg" class="hidden text-xs font-semibold text-rose-600 flex items-center gap-1 mt-1">
             <span class="material-symbols-outlined text-sm">error</span>
             <span>Invalid master passkey. Access denied.</span>
           </p>
         </div>
 
-        <button type="submit" id="authSubmitBtn" class="w-full py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs uppercase tracking-wider rounded-xl shadow-lg shadow-emerald-900/30 active:scale-95 transition flex items-center justify-center gap-2">
+        <button type="submit" id="authSubmitBtn" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs uppercase tracking-wider rounded-xl shadow-md shadow-emerald-700/20 active:scale-95 transition flex items-center justify-center gap-2">
           <span>Authenticate & Open Console</span>
           <span class="material-symbols-outlined text-base">arrow_forward</span>
         </button>
       </form>
 
-      <div class="pt-2 border-t border-slate-800/80 text-[10.5px] text-slate-500 flex items-center justify-between">
-        <span>Status: <b class="text-emerald-400">Cloud Online</b></span>
-        <span>Super Inventory Master v1.0</span>
+      <div class="pt-2 border-t border-slate-100 text-[10.5px] text-slate-400 flex items-center justify-between">
+        <span>Status: <b class="text-emerald-600">Cloud Online</b></span>
+        <span>Super Inventory Master v1.2</span>
       </div>
     </div>
   </div>
@@ -98,99 +96,100 @@
   <div id="mainConsole" class="hidden h-full flex flex-col">
     
     <!-- Top Global Header -->
-    <header class="bg-slate-900/80 backdrop-blur-md border-b border-slate-800/80 px-4 lg:px-8 py-3.5 flex items-center justify-between shrink-0">
+    <header class="bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 lg:px-8 py-3.5 flex items-center justify-between shrink-0 shadow-xs">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white shadow-md shadow-emerald-900/30">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white shadow-sm">
           <span class="material-symbols-outlined text-xl">database</span>
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="text-sm lg:text-base font-black tracking-tight text-white">Super Inventory • Central Product Database</h1>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Master Publisher Node</span>
+            <h1 class="text-sm lg:text-base font-black tracking-tight text-slate-900">Super Inventory • Central Product Database</h1>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Master Publisher Node</span>
           </div>
-          <p class="text-[11px] text-slate-400">De-duplicated Barcode Repository & Live Multi-Store Inventory Explorer</p>
+          <p class="text-[11px] text-slate-500">De-duplicated Barcode Repository & Live Multi-Store Inventory Explorer</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2.5">
-        <button onclick="refreshAllData(true)" title="Fetch latest data from Supabase Cloud" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold rounded-xl transition flex items-center gap-1.5 active:scale-95 shadow-sm">
+        <button onclick="refreshAllData(true)" title="Fetch latest data from Supabase Cloud" class="px-3 py-1.5 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold rounded-xl transition flex items-center gap-1.5 active:scale-95 shadow-xs">
           <span class="material-symbols-outlined text-sm" id="refreshIcon">sync</span>
           <span class="hidden sm:inline">Refresh Data</span>
         </button>
-        <button onclick="openAddMasterProductModal()" class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black rounded-xl transition flex items-center gap-1.5 active:scale-95 shadow-md shadow-emerald-900/20">
+        <button onclick="openAddMasterProductModal()" class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black rounded-xl transition flex items-center gap-1.5 active:scale-95 shadow-sm shadow-emerald-700/20">
           <span class="material-symbols-outlined text-sm">add_circle</span>
           <span>Add Barcode to Master</span>
         </button>
-        <button onclick="exportMasterCatalogJSON()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold rounded-xl transition flex items-center gap-1.5 active:scale-95" title="Export clean JSON for offline client syncing">
+        <button onclick="exportMasterCatalogJSON()" class="px-3 py-1.5 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold rounded-xl transition flex items-center gap-1.5 active:scale-95 shadow-xs" title="Export clean JSON for offline client syncing">
           <span class="material-symbols-outlined text-sm">download</span>
           <span class="hidden md:inline">Export Offline Catalog</span>
         </button>
-        <button onclick="handleLogout()" class="p-2 bg-slate-800/80 hover:bg-rose-950/60 hover:text-rose-400 border border-slate-700 rounded-xl text-slate-400 transition" title="Lock Console">
+        <button onclick="handleLogout()" class="p-2 bg-white hover:bg-rose-50 hover:text-rose-600 border border-slate-200 rounded-xl text-slate-500 transition shadow-xs" title="Lock Console">
           <span class="material-symbols-outlined text-base">lock</span>
         </button>
       </div>
     </header>
 
     <!-- Metrics Stats Strip -->
-    <div class="bg-slate-900/40 border-b border-slate-800 px-4 lg:px-8 py-2.5 grid grid-cols-2 md:grid-cols-4 gap-3 shrink-0">
-      <div class="flex items-center gap-3 p-2 bg-slate-900/70 border border-slate-800/80 rounded-2xl">
-        <div class="w-9 h-9 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center shrink-0">
-          <span class="material-symbols-outlined text-lg">store</span>
+    <div class="bg-slate-100/70 border-b border-slate-200 px-4 lg:px-8 py-3 grid grid-cols-2 md:grid-cols-4 gap-3 shrink-0">
+      <div class="flex items-center gap-3 p-3 bg-white border border-slate-200 rounded-2xl shadow-xs">
+        <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 border border-blue-100 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-xl">store</span>
         </div>
         <div>
-          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Active Stores</p>
-          <p class="text-base font-black text-white" id="statTotalStores">0</p>
+          <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Active Stores</p>
+          <p class="text-base font-black text-slate-900" id="statTotalStores">0</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-3 p-2 bg-slate-900/70 border border-slate-800/80 rounded-2xl">
-        <div class="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0">
-          <span class="material-symbols-outlined text-lg">barcode_scanner</span>
+      <div class="flex items-center gap-3 p-3 bg-white border border-slate-200 rounded-2xl shadow-xs">
+        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-xl">barcode_scanner</span>
         </div>
         <div>
-          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Unique Master Barcodes</p>
-          <p class="text-base font-black text-emerald-400" id="statUniqueBarcodes">0</p>
+          <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Unique Master Barcodes</p>
+          <p class="text-base font-black text-emerald-600" id="statUniqueBarcodes">0</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-3 p-2 bg-slate-900/70 border border-slate-800/80 rounded-2xl">
-        <div class="w-9 h-9 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center shrink-0">
-          <span class="material-symbols-outlined text-lg">inventory_2</span>
+      <div class="flex items-center gap-3 p-3 bg-white border border-slate-200 rounded-2xl shadow-xs">
+        <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 border border-purple-100 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-xl">inventory_2</span>
         </div>
         <div>
-          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Total Store Postings</p>
-          <p class="text-base font-black text-white" id="statTotalPostings">0</p>
+          <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Total Store Postings</p>
+          <p class="text-base font-black text-slate-900" id="statTotalPostings">0</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-3 p-2 bg-slate-900/70 border border-slate-800/80 rounded-2xl">
-        <div class="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0">
-          <span class="material-symbols-outlined text-lg">verified</span>
+      <div class="flex items-center gap-3 p-3 bg-white border border-slate-200 rounded-2xl shadow-xs">
+        <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 border border-amber-100 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-xl">verified</span>
         </div>
         <div>
-          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Verified Products</p>
-          <p class="text-base font-black text-amber-400" id="statVerifiedCount">0</p>
+          <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Verified Products</p>
+          <p class="text-base font-black text-amber-600" id="statVerifiedCount">0</p>
         </div>
       </div>
     </div>
 
     <!-- Navigation Tabs Strip -->
-    <div class="bg-slate-900/60 border-b border-slate-800 px-4 lg:px-8 flex items-center justify-between shrink-0">
+    <div class="bg-white border-b border-slate-200 px-4 lg:px-8 flex items-center justify-between shrink-0">
       <div class="flex items-center gap-1">
-        <button onclick="switchView('master')" id="tabBtnMaster" class="px-4 py-3 text-xs font-black tracking-wide border-b-2 border-emerald-500 text-emerald-400 flex items-center gap-2 transition">
+        <button onclick="switchView('master')" id="tabBtnMaster" class="px-4 py-3 text-xs font-black tracking-wide border-b-2 border-emerald-600 text-emerald-700 flex items-center gap-2 transition">
           <span class="material-symbols-outlined text-base">hub</span>
           <span>Universal Master Catalog (De-duplicated)</span>
-          <span class="px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px]" id="tabBadgeMasterCount">0</span>
+          <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]" id="tabBadgeMasterCount">0</span>
         </button>
-        <button onclick="switchView('stores')" id="tabBtnStores" class="px-4 py-3 text-xs font-bold tracking-wide border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2 transition">
+        <button onclick="switchView('stores')" id="tabBtnStores" class="px-4 py-3 text-xs font-bold tracking-wide border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2 transition">
           <span class="material-symbols-outlined text-base">storefront</span>
           <span>Store-Wise Inventory Explorer</span>
-          <span class="px-1.5 py-0.5 rounded-full bg-slate-800 text-slate-400 text-[10px]" id="tabBadgeStoresCount">0</span>
+          <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-bold text-[10px]" id="tabBadgeStoresCount">0</span>
         </button>
       </div>
 
-      <div class="text-[11px] text-slate-500 font-mono hidden md:block">
-        Direct Supabase Cloud Engine
+      <div class="text-[11px] text-slate-500 font-mono hidden md:flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span>Supabase Cloud Engine</span>
       </div>
     </div>
 
@@ -205,18 +204,18 @@
         <!-- Controls & Filter Bar -->
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shrink-0">
           <div class="relative flex-1 max-w-md">
-            <span class="material-symbols-outlined absolute left-3.5 top-2.5 text-slate-500 text-lg">search</span>
+            <span class="material-symbols-outlined absolute left-3.5 top-2.5 text-slate-400 text-lg">search</span>
             <input type="text" id="masterSearchInput" oninput="filterMasterCatalog()" placeholder="Search by barcode number, product name, net weight..." 
-                   class="w-full bg-slate-900 border border-slate-800 rounded-xl pl-10 pr-3 py-2 text-xs text-white placeholder:text-slate-500 outline-none focus:border-emerald-500 transition font-mono" />
+                   class="w-full bg-white border border-slate-200 rounded-xl pl-10 pr-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition font-mono shadow-xs" />
           </div>
 
           <div class="flex items-center gap-2">
-            <select id="masterFilterStatus" onchange="filterMasterCatalog()" class="bg-slate-900 border border-slate-800 text-slate-200 text-xs font-bold rounded-xl px-3 py-2 outline-none focus:border-emerald-500">
+            <select id="masterFilterStatus" onchange="filterMasterCatalog()" class="bg-white border border-slate-200 text-slate-700 text-xs font-bold rounded-xl px-3 py-2 outline-none focus:border-emerald-500 shadow-xs">
               <option value="ALL">All Items</option>
               <option value="VERIFIED">Verified Only</option>
               <option value="PENDING">Pending Review</option>
             </select>
-            <button onclick="exportMasterCatalogCSV()" class="px-3 py-2 bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 text-xs font-bold rounded-xl flex items-center gap-1.5 transition active:scale-95">
+            <button onclick="exportMasterCatalogCSV()" class="px-3 py-2 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold rounded-xl flex items-center gap-1.5 transition active:scale-95 shadow-xs">
               <span class="material-symbols-outlined text-sm">table_view</span>
               <span>Export CSV</span>
             </button>
@@ -224,10 +223,10 @@
         </div>
 
         <!-- Master Table Card -->
-        <div class="flex-1 bg-slate-900/60 border border-slate-800 rounded-2xl overflow-hidden flex flex-col shadow-xl">
+        <div class="flex-1 bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col shadow-sm">
           <div class="overflow-x-auto flex-1 custom-scroll">
             <table class="w-full text-left border-collapse">
-              <thead class="bg-slate-900/90 sticky top-0 z-10 border-b border-slate-800 text-[10.5px] font-black uppercase tracking-wider text-slate-400">
+              <thead class="bg-slate-50 sticky top-0 z-10 border-b border-slate-200 text-[10.5px] font-black uppercase tracking-wider text-slate-500">
                 <tr>
                   <th class="py-3 px-4 w-12 text-center">#</th>
                   <th class="py-3 px-4 w-44">Barcode Number</th>
@@ -235,19 +234,19 @@
                   <th class="py-3 px-4 w-32">Net Weight</th>
                   <th class="py-3 px-4 w-36">Stores Carrying</th>
                   <th class="py-3 px-4 w-28 text-center">Status</th>
-                  <th class="py-3 px-4 w-32 text-right">Actions</th>
+                  <th class="py-3 px-4 w-28 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody id="masterCatalogTableBody" class="divide-y divide-slate-800/60 text-xs font-medium text-slate-300">
+              <tbody id="masterCatalogTableBody" class="divide-y divide-slate-100 text-xs font-medium text-slate-700">
                 <!-- Dynamic Rows Inserted Here -->
               </tbody>
             </table>
           </div>
 
           <!-- Table Footer Info -->
-          <div class="bg-slate-900/90 border-t border-slate-800 px-4 py-2.5 text-xs text-slate-400 flex items-center justify-between shrink-0">
+          <div class="bg-slate-50 border-t border-slate-200 px-4 py-2.5 text-xs text-slate-500 flex items-center justify-between shrink-0">
             <span id="masterTableShowingText">Showing 0 unique barcodes</span>
-            <span class="text-[11px] text-slate-500">Tip: Click on store badge to see which stores sell this item</span>
+            <span class="text-[11px] text-slate-400">Tip: Click on store badge to see which stores sell this item</span>
           </div>
         </div>
       </section>
@@ -258,49 +257,49 @@
       <section id="viewStoreExplorer" class="hidden h-full flex flex-col md:flex-row p-4 lg:p-8 gap-4 overflow-hidden">
         
         <!-- Left: Stores List Panel -->
-        <div class="w-full md:w-80 lg:w-96 bg-slate-900/70 border border-slate-800 rounded-2xl flex flex-col overflow-hidden shrink-0 shadow-xl">
+        <div class="w-full md:w-80 lg:w-96 bg-white border border-slate-200 rounded-2xl flex flex-col overflow-hidden shrink-0 shadow-sm">
           
-          <div class="p-3.5 border-b border-slate-800 space-y-2 shrink-0">
+          <div class="p-3.5 border-b border-slate-200 space-y-2 shrink-0 bg-slate-50/50">
             <div class="flex items-center justify-between">
-              <h3 class="text-xs font-black uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-                <span class="material-symbols-outlined text-base text-emerald-400">store</span>
+              <h3 class="text-xs font-black uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-base text-emerald-600">store</span>
                 <span>Registered Stores</span>
               </h3>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-800 text-slate-400" id="storeListCount">0</span>
+              <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700" id="storeListCount">0</span>
             </div>
             
             <div class="relative">
-              <span class="material-symbols-outlined absolute left-2.5 top-2 text-slate-500 text-base">search</span>
+              <span class="material-symbols-outlined absolute left-2.5 top-2 text-slate-400 text-base">search</span>
               <input type="text" id="storeSearchInput" oninput="filterStoresList()" placeholder="Search store name, phone, email..." 
-                     class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-8 pr-3 py-1.5 text-xs text-white placeholder:text-slate-500 outline-none focus:border-emerald-500 transition" />
+                     class="w-full bg-white border border-slate-200 rounded-xl pl-8 pr-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 outline-none focus:border-emerald-500 transition shadow-2xs" />
             </div>
           </div>
 
           <!-- Scrollable Stores List -->
-          <div id="storesListContainer" class="flex-1 overflow-y-auto custom-scroll divide-y divide-slate-800/60">
+          <div id="storesListContainer" class="flex-1 overflow-y-auto custom-scroll divide-y divide-slate-100">
             <!-- Dynamic Store Cards -->
           </div>
         </div>
 
         <!-- Right: Selected Store Products Breakdown -->
-        <div class="flex-1 bg-slate-900/70 border border-slate-800 rounded-2xl flex flex-col overflow-hidden shadow-xl">
+        <div class="flex-1 bg-white border border-slate-200 rounded-2xl flex flex-col overflow-hidden shadow-sm">
           
           <!-- Store Header Profile -->
-          <div id="selectedStoreHeader" class="p-4 border-b border-slate-800 bg-slate-900/90 flex flex-wrap items-center justify-between gap-3 shrink-0">
+          <div id="selectedStoreHeader" class="p-4 border-b border-slate-200 bg-slate-50/70 flex flex-wrap items-center justify-between gap-3 shrink-0">
             <div class="flex items-center gap-3">
-              <div class="w-11 h-11 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center font-black text-lg" id="selectedStoreAvatar">
+              <div class="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center font-black text-lg shadow-2xs" id="selectedStoreAvatar">
                 S
               </div>
               <div>
                 <div class="flex items-center gap-2">
-                  <h3 class="text-sm font-black text-white" id="selectedStoreName">Select a Store</h3>
-                  <span id="selectedStoreIdBadge" class="text-[10px] font-mono px-2 py-0.5 rounded-md bg-slate-800 text-slate-400">#0</span>
+                  <h3 class="text-sm font-black text-slate-900" id="selectedStoreName">Select a Store</h3>
+                  <span id="selectedStoreIdBadge" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-slate-200 text-slate-700">#0</span>
                 </div>
-                <p class="text-xs text-slate-400 flex items-center gap-2 mt-0.5">
+                <p class="text-xs text-slate-500 flex items-center gap-2 mt-0.5">
                   <span id="selectedStoreOwner">Select store to view products</span>
-                  <span class="text-slate-600">•</span>
+                  <span class="text-slate-300">•</span>
                   <span id="selectedStorePhone">--</span>
-                  <span class="text-slate-600">•</span>
+                  <span class="text-slate-300">•</span>
                   <span id="selectedStoreEmail">--</span>
                 </p>
               </div>
@@ -308,10 +307,10 @@
 
             <div class="flex items-center gap-3">
               <div class="text-right">
-                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Total Items Added</p>
-                <p class="text-base font-black text-emerald-400" id="selectedStoreItemsCount">0 items</p>
+                <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Total Items Added</p>
+                <p class="text-base font-black text-emerald-600" id="selectedStoreItemsCount">0 items</p>
               </div>
-              <button onclick="exportCurrentStoreInventoryCSV()" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold rounded-xl flex items-center gap-1.5 transition active:scale-95 shadow-sm">
+              <button onclick="exportCurrentStoreInventoryCSV()" class="px-3 py-2 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold rounded-xl flex items-center gap-1.5 transition active:scale-95 shadow-xs">
                 <span class="material-symbols-outlined text-sm">download</span>
                 <span>Export Store Inventory</span>
               </button>
@@ -319,21 +318,21 @@
           </div>
 
           <!-- Store Product Search & Filters -->
-          <div class="p-3 border-b border-slate-800/80 bg-slate-950/40 flex items-center justify-between gap-3 shrink-0">
+          <div class="p-3 border-b border-slate-200 bg-white flex items-center justify-between gap-3 shrink-0">
             <div class="relative flex-1 max-w-sm">
-              <span class="material-symbols-outlined absolute left-3 top-2 text-slate-500 text-base">search</span>
+              <span class="material-symbols-outlined absolute left-3 top-2 text-slate-400 text-base">search</span>
               <input type="text" id="storeProductSearchInput" oninput="filterStoreProducts()" placeholder="Filter this store's products..." 
-                     class="w-full bg-slate-900 border border-slate-800 rounded-xl pl-9 pr-3 py-1.5 text-xs text-white placeholder:text-slate-500 outline-none focus:border-emerald-500 transition font-mono" />
+                     class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 outline-none focus:bg-white focus:border-emerald-500 transition font-mono shadow-2xs" />
             </div>
-            <div class="text-xs text-slate-400 font-mono" id="storeInventoryStockValueText">
-              Stock Value: ₹0.00
+            <div class="text-xs text-slate-600 font-mono font-bold" id="storeInventoryStockValueText">
+              Total Stock Value: ₹0.00
             </div>
           </div>
 
           <!-- Products Table -->
           <div class="flex-1 overflow-x-auto overflow-y-auto custom-scroll">
             <table class="w-full text-left border-collapse">
-              <thead class="bg-slate-900/90 sticky top-0 z-10 border-b border-slate-800 text-[10.5px] font-black uppercase tracking-wider text-slate-400">
+              <thead class="bg-slate-50 sticky top-0 z-10 border-b border-slate-200 text-[10.5px] font-black uppercase tracking-wider text-slate-500">
                 <tr>
                   <th class="py-2.5 px-4 w-12 text-center">#</th>
                   <th class="py-2.5 px-4 w-44">Barcode</th>
@@ -344,9 +343,9 @@
                   <th class="py-2.5 px-4 w-32 text-center">Date Added</th>
                 </tr>
               </thead>
-              <tbody id="storeProductsTableBody" class="divide-y divide-slate-800/60 text-xs font-medium text-slate-300">
+              <tbody id="storeProductsTableBody" class="divide-y divide-slate-100 text-xs font-medium text-slate-700">
                 <tr>
-                  <td colspan="7" class="py-12 text-center text-slate-500">
+                  <td colspan="7" class="py-12 text-center text-slate-400">
                     <span class="material-symbols-outlined text-3xl opacity-40">touch_app</span>
                     <p class="mt-1 text-xs">Select a store from the left sidebar to inspect their inventory</p>
                   </td>
@@ -365,20 +364,20 @@
   <!-- ============================================================ -->
   <!-- 3. ADD / EDIT MASTER PRODUCT MODAL (DIRECT EDITORIAL CONTROL) -->
   <!-- ============================================================ -->
-  <div id="masterProductModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
-    <div class="w-full max-w-lg bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-2xl space-y-4 animate-in fade-in zoom-in-95 duration-150">
+  <div id="masterProductModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm">
+    <div class="w-full max-w-lg bg-white border border-slate-200 rounded-3xl p-6 shadow-2xl space-y-4 animate-in fade-in zoom-in-95 duration-150">
       
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center">
+          <div class="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center">
             <span class="material-symbols-outlined text-lg" id="masterModalIcon">add_circle</span>
           </div>
           <div>
-            <h3 class="text-sm font-black text-white" id="masterModalTitle">Add Product to Master Catalog</h3>
-            <p class="text-[10.5px] text-slate-400">Universal catalog item accessible to all scanning clients</p>
+            <h3 class="text-sm font-black text-slate-900" id="masterModalTitle">Add Product to Master Catalog</h3>
+            <p class="text-[10.5px] text-slate-500">Universal catalog item accessible to all scanning clients</p>
           </div>
         </div>
-        <button onclick="closeMasterProductModal()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition flex items-center justify-center">
+        <button onclick="closeMasterProductModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 transition flex items-center justify-center">
           <span class="material-symbols-outlined text-base">close</span>
         </button>
       </div>
@@ -386,46 +385,46 @@
       <form onsubmit="saveMasterProductForm(event)" class="space-y-3.5 text-left">
         <!-- Barcode -->
         <div class="space-y-1">
-          <label class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Barcode Number *</label>
+          <label class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Barcode Number *</label>
           <div class="relative">
-            <span class="material-symbols-outlined absolute left-3 top-2.5 text-slate-500 text-base">barcode</span>
+            <span class="material-symbols-outlined absolute left-3 top-2.5 text-slate-400 text-base">barcode</span>
             <input type="text" id="modalFormBarcode" required placeholder="e.g. 8901030762100" 
-                   class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-3 py-2 text-xs font-mono font-bold text-white placeholder:text-slate-600 outline-none focus:border-emerald-500 transition" />
+                   class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-3 py-2 text-xs font-mono font-bold text-slate-900 placeholder:text-slate-400 outline-none focus:bg-white focus:border-emerald-500 transition" />
           </div>
         </div>
 
         <!-- Product Name -->
         <div class="space-y-1">
-          <label class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Standardized Product Name *</label>
+          <label class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Standardized Product Name *</label>
           <input type="text" id="modalFormName" required placeholder="e.g. Parle-G Glucose Biscuits" 
-                 class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs font-bold text-white placeholder:text-slate-600 outline-none focus:border-emerald-500 transition" />
+                 class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-900 placeholder:text-slate-400 outline-none focus:bg-white focus:border-emerald-500 transition" />
         </div>
 
         <!-- Net Weight -->
         <div class="space-y-1">
           <div class="flex items-center justify-between">
-            <label class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Net Weight</label>
-            <span class="text-[9.5px] text-slate-500">Optional</span>
+            <label class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Net Weight</label>
+            <span class="text-[9.5px] text-slate-400">Optional</span>
           </div>
           <input type="text" id="modalFormNetWeight" placeholder="e.g. 100g, 250g, 1kg, 500ml" 
-                 class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs font-bold text-white placeholder:text-slate-600 outline-none focus:border-emerald-500 transition" />
+                 class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-900 placeholder:text-slate-400 outline-none focus:bg-white focus:border-emerald-500 transition" />
         </div>
 
         <!-- Verification Status -->
         <div class="space-y-1">
-          <label class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Verification Status</label>
-          <select id="modalFormStatus" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs font-bold text-white outline-none focus:border-emerald-500">
+          <label class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Verification Status</label>
+          <select id="modalFormStatus" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-900 outline-none focus:bg-white focus:border-emerald-500">
             <option value="VERIFIED">Verified (Official Golden Record)</option>
             <option value="PENDING">Pending Review</option>
           </select>
         </div>
 
         <!-- Submit & Cancel -->
-        <div class="pt-2 flex items-center justify-end gap-2 border-t border-slate-800">
-          <button type="button" onclick="closeMasterProductModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold rounded-xl transition">
+        <div class="pt-2 flex items-center justify-end gap-2 border-t border-slate-100">
+          <button type="button" onclick="closeMasterProductModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition">
             Cancel
           </button>
-          <button type="submit" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black rounded-xl shadow-md transition active:scale-95 flex items-center gap-1.5">
+          <button type="submit" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black rounded-xl shadow-sm transition active:scale-95 flex items-center gap-1.5">
             <span class="material-symbols-outlined text-sm">check</span>
             <span id="modalFormSubmitText">Save to Central Master</span>
           </button>
@@ -437,7 +436,7 @@
 
   <!-- Toast Notification -->
   <div id="adminToast" class="pointer-events-none fixed bottom-6 right-6 z-[100] transition-all duration-300 opacity-0 translate-y-3">
-    <div class="px-4 py-3 bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl flex items-center gap-2.5 text-xs text-white">
+    <div class="px-4 py-3 bg-slate-900 text-white rounded-2xl shadow-2xl flex items-center gap-2.5 text-xs">
       <span class="material-symbols-outlined text-emerald-400 text-base" id="toastIcon">check_circle</span>
       <span id="toastMsg" class="font-bold">Notification</span>
     </div>
@@ -594,7 +593,7 @@
             barcode: barcode,
             name: displayCleanName,
             netWeight: parsedWeight,
-            verified: true, // Auto-verified from store collections
+            verified: true,
             stores: [{ id: p.seller_id, name: storeName, price: p.price, qty: p.qty }],
             latestUpdated: p.updated_at || p.created_at || new Date().toISOString()
           });
@@ -632,13 +631,13 @@
       if (viewName === 'master') {
         masterView.classList.remove('hidden');
         storeView.classList.add('hidden');
-        btnMaster.className = 'px-4 py-3 text-xs font-black tracking-wide border-b-2 border-emerald-500 text-emerald-400 flex items-center gap-2 transition';
-        btnStores.className = 'px-4 py-3 text-xs font-bold tracking-wide border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2 transition';
+        btnMaster.className = 'px-4 py-3 text-xs font-black tracking-wide border-b-2 border-emerald-600 text-emerald-700 flex items-center gap-2 transition';
+        btnStores.className = 'px-4 py-3 text-xs font-bold tracking-wide border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2 transition';
       } else {
         masterView.classList.add('hidden');
         storeView.classList.remove('hidden');
-        btnStores.className = 'px-4 py-3 text-xs font-black tracking-wide border-b-2 border-emerald-500 text-emerald-400 flex items-center gap-2 transition';
-        btnMaster.className = 'px-4 py-3 text-xs font-bold tracking-wide border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2 transition';
+        btnStores.className = 'px-4 py-3 text-xs font-black tracking-wide border-b-2 border-emerald-600 text-emerald-700 flex items-center gap-2 transition';
+        btnMaster.className = 'px-4 py-3 text-xs font-bold tracking-wide border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2 transition';
       }
     }
 
@@ -652,7 +651,7 @@
       if (list.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="7" class="py-12 text-center text-slate-500">
+            <td colspan="7" class="py-12 text-center text-slate-400">
               <span class="material-symbols-outlined text-3xl opacity-40">barcode_reader</span>
               <p class="mt-1 text-xs">No matching barcode records found in central catalog</p>
             </td>
@@ -662,42 +661,38 @@
       }
 
       tbody.innerHTML = list.map((item, index) => {
-        const storeBadges = item.stores.map(s => 
-          `<span class="px-2 py-0.5 rounded-md bg-slate-800 border border-slate-700/80 text-[10px] text-slate-300" title="${s.name}">${s.name}</span>`
-        ).join(' ');
-
         return `
-          <tr class="hover:bg-slate-800/40 transition group">
-            <td class="py-3 px-4 text-center text-slate-500 text-[11px] font-mono">${index + 1}</td>
-            <td class="py-3 px-4 font-mono font-bold text-emerald-400 select-all">
+          <tr class="hover:bg-slate-50 transition group">
+            <td class="py-3 px-4 text-center text-slate-400 text-[11px] font-mono">${index + 1}</td>
+            <td class="py-3 px-4 font-mono font-bold text-emerald-700 select-all">
               <div class="flex items-center gap-1.5">
                 <span>${item.barcode}</span>
-                <button onclick="copyToClipboard('${item.barcode}')" class="opacity-0 group-hover:opacity-100 text-slate-500 hover:text-white transition" title="Copy Barcode">
+                <button onclick="copyToClipboard('${item.barcode}')" class="opacity-0 group-hover:opacity-100 text-slate-400 hover:text-slate-700 transition" title="Copy Barcode">
                   <span class="material-symbols-outlined text-xs">content_copy</span>
                 </button>
               </div>
             </td>
-            <td class="py-3 px-4 font-bold text-white">${item.name}</td>
+            <td class="py-3 px-4 font-bold text-slate-900">${item.name}</td>
             <td class="py-3 px-4">
               ${item.netWeight 
-                ? `<span class="px-2 py-0.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-bold text-[10.5px]">${item.netWeight}</span>`
-                : `<span class="text-slate-600 text-[10px]">--</span>`}
+                ? `<span class="px-2 py-0.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold text-[10.5px]">${item.netWeight}</span>`
+                : `<span class="text-slate-400 text-[10px]">--</span>`}
             </td>
             <td class="py-3 px-4">
               <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="px-2 py-0.5 rounded-full bg-blue-500/15 border border-blue-500/30 text-blue-300 font-bold text-[10px] cursor-help" title="${item.stores.map(s => s.name).join(', ')}">
+                <span class="px-2 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 font-bold text-[10px] cursor-help" title="${item.stores.map(s => s.name).join(', ')}">
                   ${item.stores.length} store${item.stores.length > 1 ? 's' : ''}
                 </span>
                 <span class="text-[10px] text-slate-500 truncate max-w-[120px]">${item.stores[0]?.name || ''}</span>
               </div>
             </td>
             <td class="py-3 px-4 text-center">
-              <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-bold text-[10px]">
+              <span class="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold text-[10px]">
                 Verified
               </span>
             </td>
             <td class="py-3 px-4 text-right">
-              <button onclick="openEditMasterProductModal('${item.barcode}')" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold rounded-lg border border-slate-700 transition active:scale-95">
+              <button onclick="openEditMasterProductModal('${item.barcode}')" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold rounded-lg border border-slate-200 transition active:scale-95">
                 Edit
               </button>
             </td>
@@ -733,7 +728,7 @@
       const list = filterList || rawStores;
 
       if (list.length === 0) {
-        container.innerHTML = `<div class="p-4 text-center text-xs text-slate-500">No stores found</div>`;
+        container.innerHTML = `<div class="p-4 text-center text-xs text-slate-400">No stores found</div>`;
         return;
       }
 
@@ -743,17 +738,17 @@
         const displayName = store.store_name || store.owner_name || `Store #${store.id}`;
 
         return `
-          <div onclick="selectStore(${store.id})" class="p-3.5 cursor-pointer transition flex items-center justify-between gap-3 ${isSelected ? 'bg-emerald-950/40 border-l-4 border-emerald-500' : 'hover:bg-slate-800/50'}">
+          <div onclick="selectStore(${store.id})" class="p-3.5 cursor-pointer transition flex items-center justify-between gap-3 ${isSelected ? 'bg-emerald-50 border-l-4 border-emerald-600' : 'hover:bg-slate-50'}">
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-1.5">
-                <p class="text-xs font-black text-white truncate">${displayName}</p>
-                <span class="text-[9.5px] font-mono px-1.5 py-0.2 rounded bg-slate-800 text-slate-400">#${store.id}</span>
+                <p class="text-xs font-black text-slate-900 truncate">${displayName}</p>
+                <span class="text-[9.5px] font-mono px-1.5 py-0.2 rounded bg-slate-100 text-slate-600">#${store.id}</span>
               </div>
-              <p class="text-[10.5px] text-slate-400 truncate mt-0.5">${store.owner_name || store.email || store.phone || 'Merchant Store'}</p>
+              <p class="text-[10.5px] text-slate-500 truncate mt-0.5">${store.owner_name || store.email || store.phone || 'Merchant Store'}</p>
             </div>
             <div class="text-right shrink-0">
-              <span class="text-xs font-black text-emerald-400 font-mono">${itemCount}</span>
-              <p class="text-[9.5px] text-slate-500">items</p>
+              <span class="text-xs font-black text-emerald-700 font-mono">${itemCount}</span>
+              <p class="text-[9.5px] text-slate-400">items</p>
             </div>
           </div>
         `;
@@ -811,7 +806,7 @@
       if (storeItems.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="7" class="py-12 text-center text-slate-500">
+            <td colspan="7" class="py-12 text-center text-slate-400">
               <span class="material-symbols-outlined text-3xl opacity-40">inventory</span>
               <p class="mt-1 text-xs">This store has not added any products to inventory yet.</p>
             </td>
@@ -826,18 +821,18 @@
         const dateStr = p.created_at ? new Date(p.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '--';
 
         return `
-          <tr class="hover:bg-slate-800/40 transition">
-            <td class="py-2.5 px-4 text-center text-slate-500 font-mono text-[11px]">${index + 1}</td>
-            <td class="py-2.5 px-4 font-mono font-bold text-emerald-400 select-all">${p.barcode || '--'}</td>
-            <td class="py-2.5 px-4 font-bold text-white">${cleanName || p.name || '--'}</td>
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-2.5 px-4 text-center text-slate-400 font-mono text-[11px]">${index + 1}</td>
+            <td class="py-2.5 px-4 font-mono font-bold text-emerald-700 select-all">${p.barcode || '--'}</td>
+            <td class="py-2.5 px-4 font-bold text-slate-900">${cleanName || p.name || '--'}</td>
             <td class="py-2.5 px-4">
               ${netWeight 
-                ? `<span class="px-2 py-0.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-bold text-[10.5px]">${netWeight}</span>`
-                : `<span class="text-slate-600 text-[10px]">--</span>`}
+                ? `<span class="px-2 py-0.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold text-[10.5px]">${netWeight}</span>`
+                : `<span class="text-slate-400 text-[10px]">--</span>`}
             </td>
-            <td class="py-2.5 px-4 text-right font-mono font-bold text-white">₹${Number(p.price || 0).toFixed(2)}</td>
-            <td class="py-2.5 px-4 text-right font-mono font-bold ${p.qty <= 0 ? 'text-rose-400' : 'text-emerald-400'}">${p.qty}</td>
-            <td class="py-2.5 px-4 text-center text-slate-400 text-[11px]">${dateStr}</td>
+            <td class="py-2.5 px-4 text-right font-mono font-bold text-slate-900">₹${Number(p.price || 0).toFixed(2)}</td>
+            <td class="py-2.5 px-4 text-right font-mono font-bold ${p.qty <= 0 ? 'text-rose-600' : 'text-emerald-700'}">${p.qty}</td>
+            <td class="py-2.5 px-4 text-center text-slate-500 text-[11px]">${dateStr}</td>
           </tr>
         `;
       }).join('');
