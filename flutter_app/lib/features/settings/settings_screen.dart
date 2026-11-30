@@ -324,7 +324,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     trailing: const Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text('v1.1.0', style: TextStyle(fontSize: 12, color: AppTheme.secondary)),
+                        Text('v1.1.1', style: TextStyle(fontSize: 12, color: AppTheme.secondary)),
                         SizedBox(width: 4),
                         Icon(Icons.chevron_right_rounded, color: AppTheme.textMuted),
                       ],

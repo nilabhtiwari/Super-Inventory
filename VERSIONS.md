@@ -1,6 +1,6 @@
 ﻿# Version History & Releases
 
-This file tracks all milestones and releases. Every release is tagged in Git (e.g. 1.0.0 - 1.1.0), allowing instant rollback to any exact previous state at any time.
+This file tracks all milestones and releases. Every release is tagged in Git (e.g. 1.0.0 - 1.1.1), allowing instant rollback to any exact previous state at any time.
 
 ---
 
@@ -13,6 +13,14 @@ To inspect or restore any version:
 ---
 
 ### Releases
+
+#### [v1.1.1] - 2026-12-01
+- **Removed Online Name Fetching**:
+  - Completely eliminated the background process of querying external online databases (OpenFoodFacts / FMCG lookup) when scanning or entering a barcode in Add Product to Inventory.
+  - Merchants retain full direct control over entering their exact custom product names without unwanted online overwriting or spinners.
+- **Added Optional NET WEIGHT Field**:
+  - Added a dedicated, clean, optional **NET WEIGHT** input field (#addProdNetWeight) in the Add Product to Inventory modal (e.g. 100g, 250g, 1kg, 500ml).
+  - Seamlessly saved with the product and displayed in product listings and customer receipts.
 
 #### [v1.1.0] - 2026-11-30
 - **Persistent Billing Cart Across Navigation & Sessions**:
