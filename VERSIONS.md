@@ -1,6 +1,6 @@
 ﻿# Version History & Releases
 
-This file tracks all milestones and releases. Every release is tagged in Git (e.g. 1.0.0 - 1.1.1), allowing instant rollback to any exact previous state at any time.
+This file tracks all milestones and releases. Every release is tagged in Git (e.g. 1.0.0 - 1.2.0), allowing instant rollback to any exact previous state at any time.
 
 ---
 
@@ -13,6 +13,15 @@ To inspect or restore any version:
 ---
 
 ### Releases
+
+#### [v1.2.0] - 2026-12-01
+- **Standalone Central Master Product Catalog & Multi-Store Inspector Portal**:
+  - Created completely isolated publisher portal (master_portal/index.html) with **zero trace, links, or buttons** in the merchant Super Inventory app.
+  - Secured with Master Admin Passkey Gatekeeper (super_inventory_master_2026).
+  - **Universal Master Catalog (De-duplicated)**: Consolidates all products scanned across all stores by barcode with zero redundancy, tracking store counts, product name, net weight, and verification status.
+  - **Store-Wise Inventory Explorer**: View individual store godown inventories with real-time stock values, prices, net weights, and one-click CSV export.
+  - **Direct Barcode Entry**: Form to introduce new master products directly into the database.
+  - **Offline Catalog Export**: One-click JSON export ready for future offline client device synchronization.
 
 #### [v1.1.1] - 2026-12-01
 - **Removed Online Name Fetching**:

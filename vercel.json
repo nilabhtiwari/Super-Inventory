@@ -10,6 +10,14 @@
       "destination": "/api/index.js"
     },
     {
+      "source": "/master-catalog",
+      "destination": "/master_portal/index.html"
+    },
+    {
+      "source": "/master-portal",
+      "destination": "/master_portal/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
